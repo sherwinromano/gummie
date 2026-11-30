@@ -1,0 +1,107 @@
+.custom-marquee {
+  overflow: hidden;
+  /* Background comes from the color scheme (.color-scheme-x + .gradient classes). */
+  color: rgb(var(--color-foreground));
+  padding-top: var(--cm-pt);
+  padding-bottom: var(--cm-pb);
+  font-family: var(--font-body-family);
+  font-style: var(--font-body-style);
+  font-size: var(--cm-fs);
+  font-weight: var(--cm-weight);
+  line-height: calc(1 + 0.3 / var(--font-body-scale, 1));
+}
+
+.custom-marquee__track {
+  display: flex;
+  width: max-content;
+  direction: ltr; /* keeps the -50% translate correct in RTL stores */
+  animation: custom-marquee-scroll var(--cm-duration) linear infinite;
+  will-change: transform;
+}
+
+.custom-marquee--reverse .custom-marquee__track {
+  animation-direction: reverse;
+}
+
+.custom-marquee--pause-on-hover:hover .custom-marquee__track,
+.custom-marquee--pause-on-hover:focus-within .custom-marquee__track {
+  animation-play-state: paused;
+}
+
+.custom-marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Spacing lives on each item (not flex gap) so both groups are exactly equal width,
+   which keeps the -50% loop seamless. */
+.custom-marquee__item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--cm-gap);
+  padding-inline-end: var(--cm-gap);
+  white-space: nowrap;
+}
+
+.custom-marquee__text {
+  color: inherit;
+}
+
+.custom-marquee__link {
+  text-decoration: none;
+}
+
+.custom-marquee__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.custom-marquee__link:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+}
+
+.custom-marquee__separator {
+  flex-shrink: 0;
+  width: var(--cm-sep-size);
+  height: var(--cm-sep-size);
+  color: inherit;
+}
+
+.custom-marquee__separator--dot {
+  width: calc(var(--cm-sep-size) * 0.5);
+  height: calc(var(--cm-sep-size) * 0.5);
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+@keyframes custom-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-marquee__track {
+    width: 100%;
+    animation: none;
+  }
+
+  .custom-marquee__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.4em;
+  }
+
+  .custom-marquee__group[aria-hidden="true"],
+  .custom-marquee__item[aria-hidden="true"] {
+    display: none;
+  }
+}
