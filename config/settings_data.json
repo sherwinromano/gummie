@@ -22,7 +22,7 @@
     "animations_hover_elements": "none",
     "buttons_border_thickness": 1,
     "buttons_border_opacity": 100,
-    "buttons_radius": 0,
+    "buttons_radius": 40,
     "buttons_shadow_opacity": 0,
     "buttons_shadow_horizontal_offset": 0,
     "buttons_shadow_vertical_offset": 4,
@@ -147,21 +147,21 @@
         "settings": {
           "background": "#ffffff",
           "background_gradient": "",
-          "text": "#100A3E",
-          "button": "#8186FF",
+          "text": "#100a3e",
+          "button": "#8186ff",
           "button_label": "#ffffff",
-          "secondary_button_label": "#8186FF",
+          "secondary_button_label": "#100A3E",
           "shadow": "#121212"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#100A3E",
+          "background": "#100a3e",
           "background_gradient": "",
-          "text": "#FFFFFF",
-          "button": "#8186FF",
-          "button_label": "#FFFFFF",
-          "secondary_button_label": "#8186FF",
+          "text": "#ffffff",
+          "button": "#8186ff",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#8186ff",
           "shadow": "#121212"
         }
       },
