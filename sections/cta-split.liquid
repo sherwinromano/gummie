@@ -1,0 +1,261 @@
+{{ 'cta-split.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign heading_tag = section.settings.heading_level | default: 'h2'
+  assign button_link = section.settings.button_link
+  assign loading = 'lazy'
+  assign fetchpriority = 'auto'
+  if section.index == 1
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+-%}
+
+{%- style -%}
+   .custom-cta-split--{{ section.id }} {
+     --custom-cta-split-radius: {{ section.settings.card_radius | times: 0.6 | round: 0 }}px;
+     --custom-cta-split-gap: {{ section.settings.card_gap | times: 0.67 | round: 0 }}px;
+   }
+
+   .custom-cta-split__text.rte {
+     color: #EAEAF2;
+  }
+
+   @media screen and (min-width: 750px) {
+     .section-{{ section.id }}-padding {
+       padding-top: {{ section.settings.padding_top }}px;
+       padding-bottom: {{ section.settings.padding_bottom }}px;
+     }
+
+     .custom-cta-split--{{ section.id }} {
+       --custom-cta-split-radius: {{ section.settings.card_radius }}px;
+       --custom-cta-split-gap: {{ section.settings.card_gap }}px;
+     }
+   }
+{%- endstyle -%}
+
+<div class="custom-cta-split custom-cta-split--{{ section.id }} color-{{ section.settings.section_color_scheme }} gradient scroll-trigger animate--slide-in">
+  <div class="section-{{ section.id }}-padding">
+    <div class="custom-cta-split__inner {% if section.settings.layout == 'page_width' %}page-width{% else %}custom-cta-split__inner--full{% endif %}">
+      <div class="custom-cta-split__grid">
+        <div class="custom-cta-split__media custom-cta-split__media--{{ section.settings.mobile_image_ratio }}">
+          {%- if section.settings.image != blank -%}
+            {{
+              section.settings.image
+              | image_url: width: 1500
+              | image_tag:
+                loading: loading,
+                fetchpriority: fetchpriority,
+                widths: '375, 550, 750, 1100, 1500, 2000',
+                sizes: '(min-width: 750px) 55vw, 100vw',
+                alt: section.settings.image.alt,
+                class: 'custom-cta-split__image'
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'cta-image.webp' | asset_url }}"
+              alt=""
+              class="custom-cta-split__image"
+              width="1446"
+              height="1174"
+              loading="{{ loading }}"
+              fetchpriority="{{ fetchpriority }}"
+              sizes="(min-width: 750px) 55vw, 100vw"
+            >
+          {%- endif -%}
+        </div>
+
+        <div class="custom-cta-split__content color-{{ section.settings.card_color_scheme }} gradient">
+          <div class="custom-cta-split__content-inner">
+            {%- if section.settings.heading != blank -%}
+              <{{ heading_tag }} class="custom-cta-split__heading custom-cta-split__heading--{{ section.settings.heading_size }}">
+                {{ section.settings.heading }}
+              </{{ heading_tag }}>
+            {%- endif -%}
+
+            {%- if section.settings.text != blank -%}
+              <div
+                class="custom-cta-split__text rte"
+              >
+                {{ section.settings.text }}
+              </div>
+            {%- endif -%}
+
+            {%- if section.settings.button_label != blank -%}
+              <a
+                {% if button_link == blank %}
+                  role="link"
+                  aria-disabled="true"
+                {% else %}
+                  href="{{ button_link }}"
+                {% endif %}
+                class="custom-cta-split__button button{% if section.settings.button_style == 'secondary' %} button--secondary{% else %} button--primary{% endif %}"
+                {% if section.settings.button_new_tab and button_link != blank %}
+                  target="_blank"
+                  rel="noopener"
+                {% endif %}
+              >
+                {{ section.settings.button_label | escape }}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CTA split",
+  "tag": "section",
+  "class": "section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Transform your sleep tonight"
+    },
+    {
+      "type": "select",
+      "id": "heading_level",
+      "label": "Heading level",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" },
+        { "value": "x-large", "label": "Extra large" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Fall asleep faster and wake up feeling refreshed with Gummie's nightly sleep gummies. Made with simple ingredients and delivered straight to your door.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Order now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_new_tab",
+      "label": "Open link in a new tab",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        { "value": "primary", "label": "Primary (solid)" },
+        { "value": "secondary", "label": "Secondary (outline)" }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Section width",
+      "options": [
+        { "value": "full_width", "label": "Full width" },
+        { "value": "page_width", "label": "Page width" }
+      ],
+      "default": "full_width"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Card corner radius",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Gap between cards",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "Section background",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "Content card color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_ratio",
+      "label": "Image ratio on mobile",
+      "options": [
+        { "value": "landscape", "label": "Landscape (4:3)" },
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "portrait", "label": "Portrait (4:5)" }
+      ],
+      "default": "landscape"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA split",
+      "category": "Gummie"
+    }
+  ]
+}
+{% endschema %}

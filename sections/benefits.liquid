@@ -1,0 +1,384 @@
+{{ 'benefits.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #custom-benefits-{{ section.id }} {
+
+    --cb-card-pt: {{ section.settings.card_padding_top | times: 0.75 | round: 0 }}px;
+    --cb-card-pb: {{ section.settings.card_padding_bottom | times: 0.75 | round: 0 }}px;
+    --cb-card-radius: {{ section.settings.card_radius | times: 0.75 | round: 0 }}px;
+    --cb-row-gap: {{ section.settings.desktop_row_gap }}px;
+    --cb-icon-size: {{ section.settings.icon_size }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #custom-benefits-{{ section.id }} {
+
+      --cb-card-pt: {{ section.settings.card_padding_top }}px;
+      --cb-card-pb: {{ section.settings.card_padding_bottom }}px;
+      --cb-card-radius: {{ section.settings.card_radius }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign heading_tag = section.settings.heading_tag
+  assign item_tag = section.settings.item_title_tag
+  assign page_w = settings.page_width | default: 1200
+  assign page_inner = page_w | minus: 100
+  assign image_alt = section.settings.image.alt | escape
+  capture image_sizes
+    echo '(min-width: ' | append: page_w | append: 'px) ' | append: page_inner | append: 'px, 100vw'
+  endcapture
+-%}
+
+<section id="custom-benefits-{{ section.id }}" class="custom-benefits">
+  <div class="scroll-trigger animate--slide-in">
+    <div class="custom-benefits__card color-{{ section.settings.color_scheme }} gradient">
+      <div class="custom-benefits__inner">
+        {%- if section.settings.heading != blank or section.settings.text != blank -%}
+          <header class="custom-benefits__header">
+            {%- if section.settings.heading != blank -%}
+              <{{ heading_tag }} class="custom-benefits__heading {{ section.settings.heading_size }}">
+                {{ section.settings.heading }}
+              </{{ heading_tag }}>
+            {%- endif -%}
+            {%- if section.settings.text != blank -%}
+              <div class="custom-benefits__text rte">{{ section.settings.text }}</div>
+            {%- endif -%}
+          </header>
+        {%- endif -%}
+
+        <div class="custom-benefits__body">
+          <div class="custom-benefits__media">
+            {%- if section.settings.image != blank -%}
+              {{
+                section.settings.image
+                | image_url: width: 2000
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '375, 750, 1100, 1500, 2000',
+                  sizes: image_sizes,
+                  class: 'custom-benefits__image',
+                  alt: image_alt
+              }}
+            {%- else -%}
+              <img
+                class="custom-benefits__image"
+                src="{{ 'benefits-image.webp' | asset_url }}"
+                alt=""
+                width="1440"
+                height="777"
+                loading="lazy"
+                decoding="async"
+              >
+            {%- endif -%}
+          </div>
+
+          {%- if section.blocks.size > 0 -%}
+            <ul
+              class="custom-benefits__list{% if section.settings.mobile_columns == '2' %} custom-benefits__list--mobile-2{% endif %}"
+              role="list"
+            >
+              {%- for block in section.blocks -%}
+                <li class="custom-benefits__item" {{ block.shopify_attributes }}>
+                  {%- if block.settings.icon_image != blank or block.settings.placeholder_icon != 'none' -%}
+                    <span class="custom-benefits__icon" aria-hidden="true">
+                      {%- if block.settings.icon_image != blank -%}
+                        {{
+                          block.settings.icon_image
+                          | image_url: width: 160
+                          | image_tag:
+                            loading: 'lazy',
+                            width: section.settings.icon_size,
+                            height: section.settings.icon_size,
+                            alt: '',
+                            class: 'custom-benefits__icon-image'
+                        }}
+                      {%- else -%}
+                        {%- render 'benefits-icon', name: block.settings.placeholder_icon -%}
+                      {%- endif -%}
+                    </span>
+                  {%- endif -%}
+
+                  {%- if block.settings.title != blank -%}
+                    <{{ item_tag }} class="custom-benefits__item-title {{ section.settings.item_title_size }}">
+                      {{ block.settings.title | escape }}
+                    </{{ item_tag }}>
+                  {%- endif -%}
+
+                  {%- if block.settings.text != blank -%}
+                    <div class="custom-benefits__item-text rte">{{ block.settings.text }}</div>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.button_label != blank -%}
+          <div class="custom-benefits__footer">
+            <a
+              {% if section.settings.button_link != blank %}
+                href="{{ section.settings.button_link }}"
+              {% else %}
+                role="link" aria-disabled="true"
+              {% endif %}
+              class="button custom-benefits__button{% if section.settings.button_pill %} custom-benefits__button--pill{% endif %}"
+            >
+              {{- section.settings.button_label | escape -}}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Benefits",
+  "tag": "section",
+  "limit": 1,
+  "settings": [
+    { "type": "header", "content": "Content" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Meet the ingredients behind your dreams"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" },
+        { "value": "hxl", "label": "Extra large" },
+        { "value": "h0", "label": "Huge" }
+      ],
+      "default": "hxl"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Every Gummie is made with a gentle, plant-based blend designed to help you wind down, drift off and wake up feeling refreshed.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Order now"
+    },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "button_pill", "label": "Pill-shaped button", "default": true },
+
+    { "type": "header", "content": "Media" },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background product image",
+      "info": "Leave empty to use assets/custom-benefits-placeholder.webp. Recommended: 1440 x 777 px or larger."
+    },
+
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select",
+      "id": "item_title_tag",
+      "label": "Ingredient title tag",
+      "options": [
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "p", "label": "Paragraph" }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "select",
+      "id": "item_title_size",
+      "label": "Ingredient title size",
+      "options": [
+        { "value": "h3", "label": "Small" },
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "desktop_row_gap",
+      "label": "Vertical gap between ingredient rows (desktop)",
+      "min": 16,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+
+    { "type": "header", "content": "Colors" },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "info": "Controls the card background, text and button colors.",
+      "default": "scheme-1"
+    },
+
+    { "type": "header", "content": "Spacing" },
+    {
+      "type": "range",
+      "id": "card_padding_top",
+      "label": "Top padding",
+      "min": 24,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "card_padding_bottom",
+      "label": "Bottom padding",
+      "min": 24,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+
+    { "type": "header", "content": "Mobile" },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Ingredient columns on mobile",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ],
+      "default": "1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Ingredient",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select",
+          "id": "placeholder_icon",
+          "label": "Default icon",
+          "info": "Used when no custom icon image is uploaded.",
+          "options": [
+            { "value": "moon", "label": "Moon" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "flower", "label": "Flower" },
+            { "value": "bolt", "label": "Bolt" },
+            { "value": "none", "label": "None" }
+          ],
+          "default": "moon"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Custom icon",
+          "info": "SVG or PNG. Overrides the default icon."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Ingredient"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Add a short description of this ingredient and how it fits into your nightly routine.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Benefits",
+      "category": "Gummie",
+      "settings": {
+        "heading": "Meet the ingredients behind your dreams",
+        "text": "<p>Every Gummie is made with a gentle, plant-based blend designed to help you wind down, drift off and wake up feeling refreshed.</p>",
+        "button_label": "Order now"
+      },
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "placeholder_icon": "moon",
+            "title": "Melatonin",
+            "text": "<p>Helps regulate your body's natural sleep-wake cycle so drifting off feels easier.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "placeholder_icon": "leaf",
+            "title": "Valerian root",
+            "text": "<p>A traditional calming herb, long used to ease tension and support a restful night.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "placeholder_icon": "flower",
+            "title": "Chamomile",
+            "text": "<p>A soothing floral extract that helps you relax and unwind at the end of the day.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "placeholder_icon": "bolt",
+            "title": "Magnesium",
+            "text": "<p>An essential mineral that supports muscle relaxation and a calm evening routine.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

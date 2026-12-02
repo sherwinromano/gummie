@@ -1,0 +1,332 @@
+{{ 'about-product.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    --custom-about-product-padding-x: {{ section.settings.padding_inline_desktop }}px;
+    --custom-about-product-heading-size: {{ section.settings.heading_size }}px;
+    --custom-about-product-heading-size-mobile: {{ section.settings.mobile_heading_size }}px;
+    --custom-about-product-logo-size: {{ section.settings.logo_size }}px;
+    --custom-about-product-image-radius: {{ section.settings.image_radius }}px;
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign image_loading = 'lazy'
+  assign image_priority = 'auto'
+  if section.settings.eager_load_image
+    assign image_loading = 'eager'
+    assign image_priority = 'high'
+  endif
+  assign image_alt = section.settings.image.alt | default: section.settings.image_alt
+  assign image_alt_escaped = image_alt | escape
+  assign image_sizes = '(min-width: 990px) 48vw, (min-width: 750px) 90vw, 100vw'
+  assign heading_id = 'CustomAboutProductHeading-' | append: section.id
+-%}
+
+<section
+  class="custom-about-product color-{{ section.settings.color_scheme }} gradient"
+  {% if section.settings.heading != blank %}
+    aria-labelledby="{{ heading_id }}"
+  {% endif %}
+>
+  <div class="section-{{ section.id }}-padding scroll-trigger animate--slide-in">
+    <div class="custom-about-product__inner page-width">
+      <div
+        class="custom-about-product__grid custom-about-product__grid--image-{{ section.settings.image_position }}{% if section.settings.mobile_image_order == 'first' %} custom-about-product__grid--mobile-image-first{% endif %}"
+      >
+        <div class="custom-about-product__content">
+          {%- if section.settings.show_logo -%}
+            <div class="custom-about-product__logo">
+              {%- if section.settings.logo != blank -%}
+                {{
+                  section.settings.logo
+                  | image_url: width: 192
+                  | image_tag: loading: 'lazy', alt: '', class: 'custom-about-product__logo-image'
+                }}
+              {%- else -%}
+                <img
+                  src="{{ 'brand-logo.svg' | asset_url }}"
+                  alt=""
+                  width="32"
+                  height="34"
+                  loading="lazy"
+                  class="custom-about-product__logo-image"
+                >
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <{{ heading_tag }} id="{{ heading_id }}" class="custom-about-product__heading">
+              {{ section.settings.heading }}
+            </{{ heading_tag }}>
+          {%- endif -%}
+
+          {%- if section.settings.text != blank -%}
+            <div class="custom-about-product__text rte">
+              {{ section.settings.text }}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.primary_button_label != blank or section.settings.secondary_button_label != blank -%}
+            <div class="custom-about-product__actions">
+              {%- if section.settings.primary_button_label != blank -%}
+                <a
+                  class="custom-about-product__button"
+                  {% if section.settings.primary_button_link != blank %}
+                    href="{{ section.settings.primary_button_link }}"
+                  {% else %}
+                    role="link" aria-disabled="true"
+                  {% endif %}
+                >
+                  {{- section.settings.primary_button_label | escape -}}
+                </a>
+              {%- endif -%}
+
+              {%- if section.settings.secondary_button_label != blank -%}
+                <a
+                  class="custom-about-product__link"
+                  {% if section.settings.secondary_button_link != blank %}
+                    href="{{ section.settings.secondary_button_link }}"
+                  {% else %}
+                    role="link" aria-disabled="true"
+                  {% endif %}
+                >
+                  <span>{{ section.settings.secondary_button_label | escape }}</span>
+                  <svg
+                    class="custom-about-product__link-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 8 12"
+                    width="8"
+                    height="12"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M1.5 1.5 6 6l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="custom-about-product__media">
+          {%- if section.settings.image != blank -%}
+            {{
+              section.settings.image
+              | image_url: width: 1100
+              | image_tag:
+                loading: image_loading,
+                fetchpriority: image_priority,
+                widths: '275, 550, 825, 1100',
+                sizes: image_sizes,
+                class: 'custom-about-product__image',
+                alt: image_alt
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'about-image.webp' | asset_url }}"
+              alt="{{ image_alt_escaped }}"
+              width="1104"
+              height="1338"
+              loading="{{ image_loading }}"
+              fetchpriority="{{ image_priority }}"
+              class="custom-about-product__image"
+            >
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Product",
+  "tag": "section",
+  "limit": 1,
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "checkbox", "id": "show_logo", "label": "Show logo icon", "default": true },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo icon",
+      "info": "Leave empty to use brand-logo.svg from theme assets."
+    },
+    {
+      "type": "range",
+      "id": "logo_size",
+      "label": "Logo width",
+      "min": 16,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Harnessing nature for restful nights"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Our sleep gummies pair calming botanicals with a delicious, easy-to-take formula to help you unwind, drift off naturally, and wake up feeling refreshed.</p>"
+    },
+    { "type": "text", "id": "primary_button_label", "label": "Primary button label", "default": "Order now" },
+    { "type": "url", "id": "primary_button_link", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_button_label", "label": "Secondary link label", "default": "Learn more" },
+    { "type": "url", "id": "secondary_button_link", "label": "Secondary link" },
+
+    { "type": "header", "content": "Image" },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Leave empty to use about-image.webp from theme assets."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Fallback image alt text",
+      "info": "Used for the default image, or when the picked image has no alt text.",
+      "default": "Woman relaxing in bed while holding a gummy"
+    },
+    {
+      "type": "checkbox",
+      "id": "eager_load_image",
+      "label": "Load image eagerly",
+      "info": "Enable only when this is the first section on the page.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Desktop image position",
+      "options": [
+        { "value": "right", "label": "Right" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 32,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+
+    { "type": "header", "content": "Colors" },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+
+    { "type": "header", "content": "Spacing" },
+    {
+      "type": "range",
+      "id": "padding_inline_desktop",
+      "label": "Horizontal padding (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+
+    { "type": "header", "content": "Mobile" },
+    {
+      "type": "select",
+      "id": "mobile_image_order",
+      "label": "Image position on mobile and tablet",
+      "options": [
+        { "value": "last", "label": "Below text" },
+        { "value": "first", "label": "Above text" }
+      ],
+      "default": "last"
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Heading size (mobile)",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Product",
+      "category": "Gummie"
+    }
+  ]
+}
+{% endschema %}
