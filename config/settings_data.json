@@ -14,8 +14,8 @@
     "heading_scale": 100,
     "type_body_font": "assistant_n4",
     "body_scale": 100,
-    "page_width": 1200,
-    "spacing_sections": 0,
+    "page_width": 1600,
+    "spacing_sections": 20,
     "spacing_grid_horizontal": 8,
     "spacing_grid_vertical": 8,
     "animations_reveal_on_scroll": true,
@@ -150,7 +150,7 @@
           "text": "#100a3e",
           "button": "#8186ff",
           "button_label": "#ffffff",
-          "secondary_button_label": "#100A3E",
+          "secondary_button_label": "#100a3e",
           "shadow": "#121212"
         }
       },

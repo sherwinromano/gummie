@@ -57,37 +57,122 @@
         "color_scheme": "scheme-1"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "cta_split_DqbA7z": {
+      "type": "cta-split",
+      "name": "CTA split",
       "settings": {
-        "collection": "all",
-        "products_to_show": 8,
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 4,
-        "enable_desktop_slider": false,
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "color_scheme": "scheme-1",
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 44,
-        "padding_bottom": 36
+        "image": "shopify://shop_images/cta-image.webp",
+        "heading": "Transform your sleep tonight",
+        "heading_level": "h2",
+        "heading_size": "large",
+        "text": "<p>Fall asleep faster and wake up feeling refreshed with Gummie's nightly sleep gummies. Made with simple ingredients and delivered straight to your door.</p>",
+        "button_label": "Order now",
+        "button_link": "shopify://collections/all",
+        "button_new_tab": false,
+        "button_style": "primary",
+        "layout": "full_width",
+        "card_radius": 40,
+        "card_gap": 24,
+        "section_color_scheme": "",
+        "card_color_scheme": "",
+        "mobile_image_ratio": "landscape"
+      }
+    },
+    "about_product_nFT4Qr": {
+      "type": "about-product",
+      "name": "About Product",
+      "settings": {
+        "show_logo": true,
+        "logo_size": 24,
+        "heading": "Harnessing nature for restful nights",
+        "heading_tag": "h2",
+        "text": "<p>Our sleep gummies pair calming botanicals with a delicious, easy-to-take formula to help you unwind, drift off naturally, and wake up feeling refreshed.</p>",
+        "primary_button_label": "Order now",
+        "primary_button_link": "shopify://collections/all",
+        "secondary_button_label": "Learn more",
+        "secondary_button_link": "shopify://blogs/news",
+        "image": "shopify://shop_images/about-image.webp",
+        "image_alt": "Woman relaxing in bed while holding a gummy",
+        "eager_load_image": false,
+        "image_radius": 40,
+        "image_position": "right",
+        "heading_size": 56,
+        "color_scheme": "",
+        "padding_inline_desktop": 140,
+        "padding_top": 140,
+        "padding_bottom": 140,
+        "mobile_image_order": "last",
+        "mobile_heading_size": 34
+      }
+    },
+    "benefits_iz3dd8": {
+      "type": "benefits",
+      "blocks": {
+        "benefit_FYjUfm": {
+          "type": "benefit",
+          "settings": {
+            "placeholder_icon": "moon",
+            "title": "Melatonin",
+            "text": "<p>Helps regulate your body's natural sleep-wake cycle so drifting off feels easier.</p>"
+          }
+        },
+        "benefit_qNr9Mq": {
+          "type": "benefit",
+          "settings": {
+            "placeholder_icon": "leaf",
+            "title": "Valerian root",
+            "text": "<p>A traditional calming herb, long used to ease tension and support a restful night.</p>"
+          }
+        },
+        "benefit_pxYEyN": {
+          "type": "benefit",
+          "settings": {
+            "placeholder_icon": "flower",
+            "title": "Chamomile",
+            "text": "<p>A soothing floral extract that helps you relax and unwind at the end of the day.</p>"
+          }
+        },
+        "benefit_7Unt83": {
+          "type": "benefit",
+          "settings": {
+            "placeholder_icon": "bolt",
+            "title": "Magnesium",
+            "text": "<p>An essential mineral that supports muscle relaxation and a calm evening routine.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_FYjUfm",
+        "benefit_qNr9Mq",
+        "benefit_pxYEyN",
+        "benefit_7Unt83"
+      ],
+      "name": "Benefits",
+      "settings": {
+        "heading": "Meet the ingredients behind your dreams",
+        "heading_tag": "h2",
+        "heading_size": "hxl",
+        "text": "<p>Every Gummie is made with a gentle, plant-based blend designed to help you wind down, drift off and wake up feeling refreshed.</p>",
+        "button_label": "Order now",
+        "button_link": "shopify://collections/all",
+        "button_pill": true,
+        "image": "shopify://shop_images/benefits-image.webp",
+        "item_title_tag": "h3",
+        "item_title_size": "h2",
+        "icon_size": 24,
+        "desktop_row_gap": 80,
+        "card_radius": 48,
+        "color_scheme": "",
+        "card_padding_top": 140,
+        "card_padding_bottom": 140,
+        "mobile_columns": "1"
       }
     }
   },
   "order": [
     "hero_section_QLtHbG",
-    "featured_collection"
+    "cta_split_DqbA7z",
+    "about_product_nFT4Qr",
+    "benefits_iz3dd8"
   ]
 }
