@@ -1,0 +1,17 @@
+{%- comment -%}
+  Default placeholder icons for the Benefits section.
+  Accepts: name (moon | leaf | flower | bolt)
+
+  Loads assets/custom-benefits-icon-[name].svg and inlines it so it can
+  inherit the color scheme's text color (requires fill="currentColor" in the SVG).
+  Renders nothing if the asset file doesn't exist.
+{%- endcomment -%}
+
+{%- liquid
+  assign icon_file = 'benefits-icon-' | append: name | append: '.svg'
+  assign icon_markup = icon_file | inline_asset_content
+-%}
+
+{%- if icon_markup != blank -%}
+  {{ icon_markup }}
+{%- endif -%}
