@@ -167,12 +167,155 @@
         "card_padding_bottom": 140,
         "mobile_columns": "1"
       }
+    },
+    "collapsible_content_y9WgVh": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_wQ8jD7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I take them?",
+            "icon": "none",
+            "row_content": "<p>Take [X gummies] once a day, with or without food. For best results, make it part of your daily routine, like with breakfast or before bed. Please don't exceed the serving size on the label.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_nBxGYy": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are they suitable for kids or teens?",
+            "icon": "none",
+            "row_content": "<p>Our gummies are formulated for [adults 18+ / ages X and up]. If you're thinking of giving them to a child or teen, we recommend checking with a pediatrician or healthcare professional first. Keep them out of reach of young children.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_wQPJE6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What ingredients are in them?",
+            "icon": "none",
+            "row_content": "<p>Each gummy contains [key active ingredients], along with [sweetener/base, e.g. pectin-based, no artificial colors]. You'll find the full ingredient list and allergen information on the product page and on the label. [Add: vegan / gluten-free / sugar-free claims only if accurate.]</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_NcCqf4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How soon can I expect to feel the effects?",
+            "icon": "none",
+            "row_content": "<p>Everyone is different, so timing varies. Most people find that consistent daily use over [X weeks] works best, as these supplements support your body gradually rather than working overnight. If you have questions about your results, our team is happy to help.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_wQ8jD7",
+        "collapsible_row_nBxGYy",
+        "collapsible_row_wQPJE6",
+        "collapsible_row_NcCqf4"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "Have questions?",
+        "heading_size": "h0",
+        "heading_alignment": "center",
+        "subheading": "<p>Everything you need to know about Gummie, from ingredients to how soon you'll feel the difference.</p>",
+        "layout": "cards",
+        "container_color_scheme": "scheme-1",
+        "toggle_active_color": "#8B8BFF",
+        "color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 140,
+        "padding_bottom": 140
+      }
+    },
+    "partner_apps_AmkWLt": {
+      "type": "partner-apps",
+      "blocks": {
+        "partner_nEUwmW": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "mealjoy.svg",
+            "alt": "Mealjoy",
+            "link": "shopify://collections/all"
+          }
+        },
+        "partner_ghdVfD": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "eatfast.svg",
+            "alt": "Eatfast",
+            "link": "shopify://collections/all"
+          }
+        },
+        "partner_inbDRB": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "feastflet.svg",
+            "alt": "Feastflet",
+            "link": "shopify://collections/all"
+          }
+        },
+        "partner_pCReM9": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "bitevan.svg",
+            "alt": "Bitevan",
+            "link": "shopify://collections/all"
+          }
+        },
+        "partner_nLEzYr": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "dishhub.svg",
+            "alt": "Dishhub",
+            "link": "shopify://collections/all"
+          }
+        },
+        "partner_p3gBz6": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "freshto.svg",
+            "alt": "Freshto",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "partner_nEUwmW",
+        "partner_ghdVfD",
+        "partner_inbDRB",
+        "partner_pCReM9",
+        "partner_nLEzYr",
+        "partner_p3gBz6"
+      ],
+      "name": "Partner apps v2",
+      "settings": {
+        "heading": "Order through your favorite apps",
+        "columns_desktop": 3,
+        "margin_horizontal": 20,
+        "border_radius": 40,
+        "heading_size": 56,
+        "logo_height": 32,
+        "color_scheme": "scheme-2835509f-0bd0-4c8d-99e2-0f394f7a8e5e",
+        "card_padding_top": 140,
+        "card_padding_bottom": 140,
+        "card_padding_horizontal": 20,
+        "section_padding_top": 140,
+        "section_padding_bottom": 140,
+        "mobile_columns": 2
+      }
     }
   },
   "order": [
     "hero_section_QLtHbG",
     "cta_split_DqbA7z",
     "about_product_nFT4Qr",
-    "benefits_iz3dd8"
+    "benefits_iz3dd8",
+    "collapsible_content_y9WgVh",
+    "partner_apps_AmkWLt"
   ]
 }
