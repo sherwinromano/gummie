@@ -1,0 +1,136 @@
+.cpa2-wrapper {
+  padding-left: var(--cpa2-margin-x);
+  padding-right: var(--cpa2-margin-x);
+}
+
+.cpa2 {
+  border-radius: var(--cpa2-radius);
+  overflow: hidden;
+  padding: var(--cpa2-card-pt-mobile) 24px var(--cpa2-card-pb-mobile);
+}
+
+.cpa2__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.cpa2__heading {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: 500;
+  font-size: calc(var(--cpa2-heading-size) * 0.6px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-align: center;
+  color: rgb(var(--color-foreground));
+}
+
+.cpa2__list {
+  display: grid;
+  grid-template-columns: repeat(var(--cpa2-cols-mobile), auto);
+  justify-content: start;
+  align-items: center;
+  column-gap: 24px;
+  row-gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  margin-inline: auto;
+}
+
+.cpa2__item {
+  margin: 0;
+  padding: 0;
+}
+
+.cpa2__link {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+a.cpa2__link {
+  transition: opacity 0.2s ease;
+}
+
+a.cpa2__link:hover {
+  opacity: 0.7;
+}
+
+a.cpa2__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.cpa2__logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: calc(var(--cpa2-logo-height) * 0.75px);
+}
+
+/* Tablet: still stacked */
+@media screen and (min-width: 750px) {
+  .cpa2 {
+    padding: var(--cpa2-card-pt-tablet) 40px var(--cpa2-card-pb-tablet);
+  }
+
+  .cpa2__inner {
+    gap: 40px;
+  }
+
+  .cpa2__heading {
+    font-size: calc(var(--cpa2-heading-size) * 0.8px);
+  }
+
+  .cpa2__list {
+    grid-template-columns: repeat(var(--cpa2-cols), auto);
+    column-gap: 40px;
+    row-gap: 28px;
+  }
+
+  .cpa2__logo {
+    height: calc(var(--cpa2-logo-height) * 0.9px);
+  }
+}
+
+/* Desktop: side by side */
+@media screen and (min-width: 990px) {
+  .cpa2 {
+    padding: var(--cpa2-card-pt) var(--cpa2-card-px) var(--cpa2-card-pb);
+  }
+
+  .cpa2__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .cpa2__heading {
+    font-size: calc(var(--cpa2-heading-size) * 1px);
+    text-align: start;
+    max-width: 50%;
+  }
+
+  .cpa2__list {
+    column-gap: 60px;
+    row-gap: 30px;
+    justify-content: end;
+  }
+
+  .cpa2__logo {
+    height: calc(var(--cpa2-logo-height) * 1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.cpa2__link {
+    transition: none;
+  }
+}

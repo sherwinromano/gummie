@@ -1,0 +1,270 @@
+{{ 'partner-apps.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .cpa2-{{ section.id }}-spacing {
+    padding-top: {{ section.settings.section_padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.section_padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .cpa2-{{ section.id }}-spacing {
+      padding-top: {{ section.settings.section_padding_top }}px;
+      padding-bottom: {{ section.settings.section_padding_bottom }}px;
+    }
+  }
+
+  .cpa2-{{ section.id }} {
+    --cpa2-margin-x: {{ section.settings.margin_horizontal }}px;
+    --cpa2-radius: {{ section.settings.border_radius }}px;
+    --cpa2-card-pt: {{ section.settings.card_padding_top }}px;
+    --cpa2-card-pb: {{ section.settings.card_padding_bottom }}px;
+    --cpa2-card-pt-tablet: {{ section.settings.card_padding_top | times: 0.75 | round: 0 }}px;
+    --cpa2-card-pb-tablet: {{ section.settings.card_padding_bottom | times: 0.75 | round: 0 }}px;
+    --cpa2-card-pt-mobile: {{ section.settings.card_padding_top | times: 0.5 | round: 0 }}px;
+    --cpa2-card-pb-mobile: {{ section.settings.card_padding_bottom | times: 0.5 | round: 0 }}px;
+    --cpa2-card-px: {{ section.settings.card_padding_horizontal }}px;
+    --cpa2-heading-size: {{ section.settings.heading_size }};
+    --cpa2-logo-height: {{ section.settings.logo_height }};
+    --cpa2-cols: {{ section.settings.columns_desktop }};
+    --cpa2-cols-mobile: {{ section.settings.mobile_columns }};
+  }
+{%- endstyle -%}
+
+{%- if section.settings.heading != blank or section.blocks.size > 0 -%}
+  <div class="cpa2-wrapper cpa2-{{ section.id }} cpa2-{{ section.id }}-spacing">
+    <div class="cpa2 color-{{ section.settings.color_scheme }} gradient">
+      <div class="cpa2__inner">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="cpa2__heading">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="cpa2__list" role="list">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign icon = block.settings.icon
+                assign asset_name = block.settings.icon_asset | strip
+                assign item_tag = 'span'
+                if block.settings.link != blank
+                  assign item_tag = 'a'
+                endif
+                assign icon_alt = block.settings.alt | escape
+              -%}
+              <li class="cpa2__item" {{ block.shopify_attributes }}>
+                <{{ item_tag }}
+                  class="cpa2__link"
+                  {% if item_tag == 'a' %}
+                    href="{{ block.settings.link }}"
+                  {% endif %}
+                >
+                  {%- if icon != blank -%}
+                    {{ icon | image_url: height: 160 | image_tag: class: 'cpa2__logo', loading: 'lazy', alt: icon_alt }}
+                  {%- elsif asset_name != blank -%}
+                    <img
+                      class="cpa2__logo"
+                      src="{{ asset_name | asset_url }}"
+                      alt="{{ icon_alt }}"
+                      height="{{ section.settings.logo_height }}"
+                      loading="lazy"
+                    />
+                  {%- endif -%}
+                </{{ item_tag }}>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Partner apps v2",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "header", "content": "Content" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+
+      "default": "Order through your favorite apps"
+    },
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Logo columns (tablet and desktop)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "margin_horizontal",
+      "label": "Outer side margin",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+
+    { "type": "header", "content": "Typography & logos" },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (desktop)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Logo height (desktop)",
+      "min": 16,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+
+    { "type": "header", "content": "Colors" },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-6"
+    },
+
+    { "type": "header", "content": "Card padding (inside the card)" },
+    {
+      "type": "range",
+      "id": "card_padding_top",
+      "label": "Card padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "card_padding_bottom",
+      "label": "Card padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "card_padding_horizontal",
+      "label": "Card padding left/right (desktop)",
+      "min": 16,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+
+    { "type": "header", "content": "Section spacing (outside the card)" },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section padding top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section padding bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+
+    { "type": "header", "content": "Mobile" },
+    {
+      "type": "range",
+      "id": "mobile_columns",
+      "label": "Logo columns (mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    }
+  ],
+  "blocks": [
+    {
+      "type": "partner",
+      "name": "Partner app",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Logo",
+          "info": "Optional. Overrides the asset filename below."
+        },
+        {
+          "type": "text",
+          "id": "icon_asset",
+          "label": "Fallback logo filename (from assets)",
+          "info": "e.g. mealjoy.svg. Used only when no logo is uploaded."
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text",
+          "info": "Brand name for screen readers."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Partner apps v2",
+      "category": "Gummie",
+      "blocks": [
+        { "type": "partner", "settings": { "icon_asset": "mealjoy.svg", "alt": "Mealjoy" } },
+        { "type": "partner", "settings": { "icon_asset": "eatfast.svg", "alt": "Eatfast" } },
+        { "type": "partner", "settings": { "icon_asset": "feastflet.svg", "alt": "Feastflet" } },
+        { "type": "partner", "settings": { "icon_asset": "bitevan.svg", "alt": "Bitevan" } },
+        { "type": "partner", "settings": { "icon_asset": "dishhub.svg", "alt": "Dishhub" } },
+        { "type": "partner", "settings": { "icon_asset": "freshto.svg", "alt": "Freshto" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

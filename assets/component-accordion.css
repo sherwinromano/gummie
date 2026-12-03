@@ -31,6 +31,8 @@
   max-width: calc(100% - 6rem);
   min-height: 1.6rem;
   margin: 0;
+  font-weight: 500;
+  line-height: 125%;
   word-break: break-word;
 }
 
@@ -50,7 +52,8 @@
   margin-bottom: 1.5rem;
   word-break: break-word;
   overflow-x: auto;
-  padding: 0 0.6rem;
+  font-weight: 500;
+  line-height: 150%;
 }
 
 .accordion__content img {
