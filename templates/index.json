@@ -223,19 +223,19 @@
         "subheading": "<p>Everything you need to know about Gummie, from ingredients to how soon you'll feel the difference.</p>",
         "layout": "cards",
         "container_color_scheme": "scheme-1",
-        "toggle_active_color": "#8B8BFF",
+        "toggle_active_color": "#8b8bff",
         "color_scheme": "scheme-1",
-        "open_first_collapsible_row": false,
+        "open_first_collapsible_row": true,
         "image_ratio": "adapt",
         "desktop_layout": "image_second",
         "padding_top": 140,
         "padding_bottom": 140
       }
     },
-    "partner_apps_AmkWLt": {
+    "partner_apps_hNR3dN": {
       "type": "partner-apps",
       "blocks": {
-        "partner_nEUwmW": {
+        "partner_LUMf9D": {
           "type": "partner",
           "settings": {
             "icon_asset": "mealjoy.svg",
@@ -243,7 +243,7 @@
             "link": "shopify://collections/all"
           }
         },
-        "partner_ghdVfD": {
+        "partner_dN96Wk": {
           "type": "partner",
           "settings": {
             "icon_asset": "eatfast.svg",
@@ -251,7 +251,7 @@
             "link": "shopify://collections/all"
           }
         },
-        "partner_inbDRB": {
+        "partner_hHBwY7": {
           "type": "partner",
           "settings": {
             "icon_asset": "feastflet.svg",
@@ -259,7 +259,7 @@
             "link": "shopify://collections/all"
           }
         },
-        "partner_pCReM9": {
+        "partner_6t4Q9t": {
           "type": "partner",
           "settings": {
             "icon_asset": "bitevan.svg",
@@ -267,7 +267,7 @@
             "link": "shopify://collections/all"
           }
         },
-        "partner_nLEzYr": {
+        "partner_r47fQK": {
           "type": "partner",
           "settings": {
             "icon_asset": "dishhub.svg",
@@ -275,7 +275,7 @@
             "link": "shopify://collections/all"
           }
         },
-        "partner_p3gBz6": {
+        "partner_8jbe7B": {
           "type": "partner",
           "settings": {
             "icon_asset": "freshto.svg",
@@ -285,14 +285,14 @@
         }
       },
       "block_order": [
-        "partner_nEUwmW",
-        "partner_ghdVfD",
-        "partner_inbDRB",
-        "partner_pCReM9",
-        "partner_nLEzYr",
-        "partner_p3gBz6"
+        "partner_LUMf9D",
+        "partner_dN96Wk",
+        "partner_hHBwY7",
+        "partner_6t4Q9t",
+        "partner_r47fQK",
+        "partner_8jbe7B"
       ],
-      "name": "Partner apps v2",
+      "name": "Partner apps",
       "settings": {
         "heading": "Order through your favorite apps",
         "columns_desktop": 3,
@@ -316,6 +316,6 @@
     "about_product_nFT4Qr",
     "benefits_iz3dd8",
     "collapsible_content_y9WgVh",
-    "partner_apps_AmkWLt"
+    "partner_apps_hNR3dN"
   ]
 }
