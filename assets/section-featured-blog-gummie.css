@@ -1,0 +1,138 @@
+.gummie-blog__header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.gummie-blog__title {
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+.gummie-blog__description {
+  max-width: 57rem;
+  margin: 2rem auto 0;
+  font-size: 1.6rem;
+  line-height: 150%;
+  font-weight: 500;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+.gummie-blog__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gummie-card {
+  position: relative;
+}
+.gummie-card__media {
+  aspect-ratio: 592 / 388;
+  overflow: hidden;
+  border-radius: 2rem;
+}
+.gummie-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gummie-card__title {
+  max-width: 46rem;
+  margin: 24px 0 0;
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 125%;
+  overflow-wrap: break-word;
+}
+.gummie-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.gummie-card__link:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.gummie-card__link:focus-visible::after {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.4rem;
+}
+.gummie-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  margin-top: 16px;
+  font-size: 1.6rem;
+  color: rgb(var(--color-foreground));
+}
+
+.gummie-card__meta time {
+  font-weight: 500;
+}
+.gummie-card__tag {
+  padding: 8px 16px;
+  border-radius: 10rem;
+  background: #e6e3ff;
+  font-weight: 500;
+  line-height: 125%;
+}
+
+.gummie-blog__footer {
+  margin-top: 4.8rem;
+  text-align: center;
+}
+.gummie-blog__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5.1rem;
+  padding: 12px 40px;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.8);
+  border-radius: 10rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+  transition: 0.1s ease-in-out;
+}
+.gummie-blog__button:hover {
+  transform: translateY(-0.2rem);
+}
+
+@media screen and (min-width: 750px) {
+  .gummie-blog__header {
+    margin-bottom: 6.5rem;
+  }
+  .gummie-blog__description {
+    font-size: 1.8rem;
+  }
+  .gummie-blog__grid {
+    grid-template-columns: repeat(var(--gummie-tablet-columns), minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .gummie-blog__grid {
+    grid-template-columns: repeat(var(--gummie-columns), minmax(0, 1fr));
+  }
+  .gummie-card__title {
+    font-size: 3rem;
+  }
+  .gummie-card__meta {
+    font-size: 1.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gummie-card__image {
+    transition: transform var(--duration-long) ease;
+  }
+  .gummie-card:hover .gummie-card__image {
+    transform: scale(1.03);
+  }
+}
