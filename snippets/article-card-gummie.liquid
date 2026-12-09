@@ -1,0 +1,40 @@
+{% doc %}
+  Gummie blog card: image, full title, tag pill (first tag), date.
+
+  @param {article} article - The article to display.
+  @param {boolean} [show_image] - Whether to show the image.
+  @param {boolean} [show_date] - Whether to show the publish date.
+  @param {boolean} [show_author] - Whether to show the author.
+{% enddoc %}
+
+<article class="gummie-card">
+  {%- if show_image and article.image -%}
+    <div class="gummie-card__media">
+      {{
+        article.image
+        | image_url: width: 1500
+        | image_tag:
+          loading: 'lazy',
+          widths: '360,533,720,1000,1500',
+          sizes: '(min-width: 750px) 50vw, 100vw',
+          class: 'gummie-card__image'
+      }}
+    </div>
+  {%- endif -%}
+
+  <h3 class="gummie-card__title">
+    <a href="{{ article.url }}" class="gummie-card__link full-unstyled-link">{{ article.title | escape }}</a>
+  </h3>
+
+  <div class="gummie-card__meta">
+    {%- if article.tags.size > 0 -%}
+      <span class="gummie-card__tag">{{ article.tags.first | escape }}</span>
+    {%- endif -%}
+    {%- if show_date -%}
+      {{ article.published_at | time_tag: '%b %-d, %Y' }}
+    {%- endif -%}
+    {%- if show_author -%}
+      <span>{{ article.author | escape }}</span>
+    {%- endif -%}
+  </div>
+</article>
