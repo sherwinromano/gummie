@@ -308,6 +308,27 @@
         "section_padding_bottom": 140,
         "mobile_columns": 2
       }
+    },
+    "featured_blog_FjA98T": {
+      "type": "featured-blog",
+      "name": "t:sections.featured-blog.presets.name",
+      "settings": {
+        "blog": "news",
+        "post_limit": 2,
+        "heading": "Our latest news",
+        "heading_size": "h1",
+        "card_layout": "gummie",
+        "description": "Sleep tips, ingredient guides and updates from Gummie to help you build a better bedtime routine.",
+        "view_all_label": "Browse all articles",
+        "columns_desktop": 2,
+        "show_view_all": true,
+        "show_image": true,
+        "show_date": true,
+        "show_author": false,
+        "color_scheme": "",
+        "padding_top": 140,
+        "padding_bottom": 140
+      }
     }
   },
   "order": [
@@ -316,6 +337,7 @@
     "about_product_nFT4Qr",
     "benefits_iz3dd8",
     "collapsible_content_y9WgVh",
-    "partner_apps_hNR3dN"
+    "partner_apps_hNR3dN",
+    "featured_blog_FjA98T"
   ]
 }
