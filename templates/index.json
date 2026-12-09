@@ -240,30 +240,9 @@
         "card_padding_top": 140,
         "card_padding_bottom": 140,
         "card_padding_horizontal": 80,
-        "section_padding_top": 140,
-        "section_padding_bottom": 140,
+        "section_padding_top": 100,
+        "section_padding_bottom": 104,
         "mobile_columns": 2
-      }
-    },
-    "featured_blog_FjA98T": {
-      "type": "featured-blog",
-      "name": "t:sections.featured-blog.presets.name",
-      "settings": {
-        "blog": "news",
-        "post_limit": 2,
-        "heading": "Our latest news",
-        "heading_size": "h1",
-        "card_layout": "gummie",
-        "description": "Sleep tips, ingredient guides and updates from Gummie to help you build a better bedtime routine.",
-        "view_all_label": "Browse all articles",
-        "columns_desktop": 2,
-        "show_view_all": true,
-        "show_image": true,
-        "show_date": true,
-        "show_author": false,
-        "color_scheme": "",
-        "padding_top": 140,
-        "padding_bottom": 140
       }
     },
     "cta_7bibFp": {
@@ -291,6 +270,27 @@
         "padding_top": 140,
         "padding_bottom": 140,
         "mobile_image_ratio": "4 / 3"
+      }
+    },
+    "featured_blog_FjA98T": {
+      "type": "featured-blog",
+      "name": "t:sections.featured-blog.presets.name",
+      "settings": {
+        "blog": "news",
+        "post_limit": 2,
+        "heading": "Our latest news",
+        "heading_size": "h1",
+        "card_layout": "gummie",
+        "description": "Sleep tips, ingredient guides and updates from Gummie to help you build a better bedtime routine.",
+        "view_all_label": "Browse all articles",
+        "columns_desktop": 2,
+        "show_view_all": true,
+        "show_image": true,
+        "show_date": true,
+        "show_author": false,
+        "color_scheme": "",
+        "padding_top": 140,
+        "padding_bottom": 140
       }
     },
     "collapsible_content_y9WgVh": {
