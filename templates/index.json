@@ -245,6 +245,75 @@
         "mobile_columns": 2
       }
     },
+    "testimonial_AYPtmy": {
+      "type": "testimonial",
+      "blocks": {
+        "testimonial_aAzH87": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "These gummies taste great and work like magic. Highly recommend them!",
+            "author_image": "shopify://shop_images/testimonial-01.webp",
+            "author_name": "Lily Woods",
+            "author_location": "Los Angeles, CA",
+            "color_scheme": ""
+          }
+        },
+        "testimonial_RHrFXa": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I fall asleep faster and wake up feeling refreshed every single morning.",
+            "author_image": "shopify://shop_images/testimonial-02.webp",
+            "author_name": "Matt Cannon",
+            "author_location": "London, UK",
+            "color_scheme": ""
+          }
+        },
+        "testimonial_99Mfmy": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The flavors are amazing, and my sleep quality has improved drastically!",
+            "author_image": "shopify://shop_images/testimonial-03.webp",
+            "author_name": "Sophie Moore",
+            "author_location": "San Francisco, CA",
+            "color_scheme": ""
+          }
+        },
+        "testimonial_HPBJLJ": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I'm finally sleeping through the night — these gummies are a total lifesaver!",
+            "author_image": "shopify://shop_images/testimonial-04.webp",
+            "author_name": "John Carter",
+            "author_location": "New York, NY",
+            "color_scheme": ""
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_aAzH87",
+        "testimonial_RHrFXa",
+        "testimonial_99Mfmy",
+        "testimonial_HPBJLJ"
+      ],
+      "name": "Testimonial",
+      "settings": {
+        "heading": "What our great customers say",
+        "text": "<p>Real stories from people who fall asleep faster, wake up refreshed, and love the taste of every gummy.</p>",
+        "show_quotation_marks": true,
+        "enable_autoscroll": true,
+        "scroll_direction": "left",
+        "speed": 12,
+        "pause_on_hover": true,
+        "card_gap": 24,
+        "card_radius": 40,
+        "heading_size": 64,
+        "color_scheme": "",
+        "avatar_background": "#7f7fff",
+        "padding_top": 140,
+        "padding_bottom": 140,
+        "heading_size_mobile": 36
+      }
+    },
     "cta_7bibFp": {
       "type": "cta",
       "name": "CTA",
@@ -364,6 +433,7 @@
     "about_product_nFT4Qr",
     "benefits_iz3dd8",
     "partner_apps_hNR3dN",
+    "testimonial_AYPtmy",
     "cta_7bibFp",
     "featured_blog_FjA98T",
     "collapsible_content_y9WgVh"
