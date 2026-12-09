@@ -1,0 +1,318 @@
+{{ 'cta.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign s = section.settings
+  assign use_picker = false
+  if s.image != blank
+    assign use_picker = true
+  endif
+
+  assign show_media = use_picker
+  if use_picker == false and s.show_default_image
+    assign show_media = true
+  endif
+
+  assign loading = 'lazy'
+  assign fetchpriority = 'auto'
+  if s.eager_load
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+
+  if s.layout == 'full_width'
+    assign desktop_sizes = '140vw'
+  else
+    assign desktop_max = settings.page_width | times: 1.4 | round: 0
+    assign desktop_sizes = 'min(140vw, ' | append: desktop_max | append: 'px)'
+  endif
+
+  assign sizes = '(min-width: 990px) ' | append: desktop_sizes | append: ', (min-width: 750px) 150vw, 300vw'
+
+  assign image_classes = 'cta__image'
+  if s.blend_image
+    assign image_classes = image_classes | append: ' cta__image--blend'
+  endif
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ s.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ s.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ s.padding_top }}px;
+      padding-bottom: {{ s.padding_bottom }}px;
+    }
+  }
+
+  .cta-{{ section.id }} {
+    --cta-pad-x: {{ s.card_padding_x }}px;
+    --cta-pad-y: {{ s.card_padding_y }}px;
+    --cta-radius: {{ s.card_radius }}px;
+    --cta-content-width: {{ s.content_width }}%;
+    --cta-media-ratio: {{ s.mobile_image_ratio }};
+  }
+{%- endstyle -%}
+
+<section class="cta cta-{{ section.id }}">
+  <div class="cta__wrapper{% if s.layout == 'page_width' %} page-width{% else %} cta__wrapper--full{% endif %} section-{{ section.id }}-padding">
+    <div class="cta__card color-{{ s.color_scheme }} gradient{% unless show_media %} cta__card--no-media{% endunless %}">
+      {%- if show_media -%}
+        <div class="cta__media">
+          {%- if use_picker -%}
+            {{
+              s.image
+              | image_url: width: 3000
+              | image_tag:
+                class: image_classes,
+                widths: '750, 1100, 1500, 2000, 2500, 3000',
+                sizes: sizes,
+                loading: loading,
+                fetchpriority: fetchpriority,
+                alt: s.image_alt
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'cta-image-section.webp' | asset_url }}"
+              class="{{ image_classes }}"
+              alt="{{ s.image_alt | escape }}"
+              width="2033"
+              height="678"
+              loading="{{ loading }}"
+              fetchpriority="{{ fetchpriority }}"
+            >
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if s.heading != blank or s.text != blank or s.button_label != blank or s.secondary_label != blank -%}
+        <div class="cta__content">
+          {%- if s.heading != blank -%}
+            <h2 class="cta__heading cta__heading--{{ s.heading_size }}">
+              {{ s.heading }}
+            </h2>
+          {%- endif -%}
+
+          {%- if s.text != blank -%}
+            <div class="cta__text rte">{{ s.text }}</div>
+          {%- endif -%}
+
+          {%- if s.button_label != blank or s.secondary_label != blank -%}
+            <div class="cta__actions">
+              {%- if s.button_label != blank -%}
+                <a
+                  class="cta__button"
+                  {% if s.button_link != blank %}
+                    href="{{ s.button_link }}"
+                  {% else %}
+                    role="link" aria-disabled="true"
+                  {% endif %}
+                >
+                  {{- s.button_label | escape -}}
+                </a>
+              {%- endif -%}
+
+              {%- if s.secondary_label != blank -%}
+                <a
+                  class="cta__link"
+                  {% if s.secondary_link != blank %}
+                    href="{{ s.secondary_link }}"
+                  {% else %}
+                    role="link" aria-disabled="true"
+                  {% endif %}
+                >
+                  <span>{{ s.secondary_label | escape }}</span>
+                  <svg
+                    class="cta__chevron"
+                    aria-hidden="true"
+                    focusable="false"
+                    width="8"
+                    height="12"
+                    viewBox="0 0 8 12"
+                    fill="none"
+                  >
+                    <path d="M1.5 1.5 6 6l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTA",
+  "tag": "section",
+  "class": "section",
+  "limit": 1,
+  "settings": [
+    { "type": "header", "content": "Content" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What makes us different from the rest"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Every gummy is crafted with thoughtfully chosen ingredients and a flavor you'll actually look forward to. We keep our formulas simple and transparent, so you always know what goes into your daily routine.</p>"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Order now" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary link label", "default": "Learn more" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary link" },
+
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "checkbox",
+      "id": "show_default_image",
+      "label": "Use default image when none selected",
+      "info": "Uses cta-image-section.webp from the theme assets. Turn off to show only the solid color scheme background.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "info": "Leave empty if the image is decorative."
+    },
+    {
+      "type": "checkbox",
+      "id": "blend_image",
+      "label": "Blend image with background",
+      "info": "Multiplies the image with the card color. Useful if the image has a white background.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "eager_load",
+      "label": "Load image immediately",
+      "info": "Enable only if this section is at the top of the page.",
+      "default": false
+    },
+
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Section width",
+      "options": [
+        { "value": "page_width", "label": "Page width" },
+        { "value": "full_width", "label": "Full width" }
+      ],
+      "default": "full_width"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width (desktop)",
+      "min": 30,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 40
+    },
+
+    { "type": "header", "content": "Colors" },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+
+    { "type": "header", "content": "Card spacing" },
+    {
+      "type": "range",
+      "id": "card_padding_x",
+      "label": "Card inner padding (horizontal)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "card_padding_y",
+      "label": "Card inner padding (vertical)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+
+    { "type": "header", "content": "Section spacing" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+
+    { "type": "header", "content": "Mobile" },
+    {
+      "type": "select",
+      "id": "mobile_image_ratio",
+      "label": "Image ratio (mobile)",
+      "options": [
+        { "value": "4 / 3", "label": "4:3" },
+        { "value": "3 / 2", "label": "3:2" },
+        { "value": "1 / 1", "label": "Square" }
+      ],
+      "default": "4 / 3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA",
+      "category": "Gummie"
+    }
+  ]
+}
+{% endschema %}
