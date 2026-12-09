@@ -1,0 +1,224 @@
+/* ---------- Card (mobile-first) ---------- */
+.cta__wrapper--full {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.cta__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: calc(var(--cta-radius) * 0.5);
+}
+
+/* ---------- Media ---------- */
+.cta__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--cta-media-ratio);
+  overflow: hidden;
+}
+
+.cta__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left bottom;
+}
+
+.cta__image--blend {
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Content ---------- */
+.cta__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: calc(var(--cta-pad-y) * 0.75) calc(var(--cta-pad-x) * 0.5);
+}
+
+.cta__heading {
+  margin: 0;
+  line-height: 1.1;
+  color: rgb(var(--color-foreground));
+  overflow-wrap: break-word;
+}
+
+.cta__heading--small {
+  font-size: 2.8rem;
+}
+.cta__heading--medium {
+  font-size: 3.2rem;
+}
+.cta__heading--large {
+  font-size: 3.6rem;
+  font-weight: 500;
+  line-height: 115%;
+}
+
+.cta__text {
+  max-width: 48rem;
+  font-size: 1.5rem;
+  line-height: 150%;
+  font-weight: 500;
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+.cta__text p {
+  margin: 0;
+}
+
+.cta__text p + p {
+  margin-top: 1rem;
+}
+
+.cta__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem 2.4rem;
+  width: 100%;
+}
+
+/* ---------- Primary button (pill) ---------- */
+.cta__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.8rem;
+  padding: 12px 40px;
+  border-radius: 999px;
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cta__button:hover {
+  transform: translateY(-0.1rem);
+  box-shadow: 0 0.6rem 1.6rem rgba(var(--color-button), 0.35);
+}
+
+/* ---------- Secondary link ---------- */
+.cta__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 12px 0;
+  color: rgb(var(--color-foreground));
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.cta__chevron {
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.cta__link:hover .cta__chevron {
+  transform: translateX(0.3rem);
+}
+
+/* ---------- Focus ---------- */
+.cta__button:focus-visible,
+.cta__link:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+}
+
+@media screen and (min-width: 500px) {
+  .cta__actions {
+    width: auto;
+    flex-direction: row;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media screen and (min-width: 750px) {
+  .cta__card {
+    border-radius: var(--cta-radius);
+  }
+
+  .cta__media {
+    aspect-ratio: 2 / 1;
+  }
+
+  .cta__content {
+    padding: var(--cta-pad-y) calc(var(--cta-pad-x) * 0.75);
+  }
+
+  .cta__heading--small {
+    font-size: 3.2rem;
+  }
+  .cta__heading--medium {
+    font-size: 4rem;
+  }
+  .cta__heading--large {
+    font-size: 4.8rem;
+  }
+
+  .cta__text {
+    font-size: 1.6rem;
+  }
+}
+
+/* ---------- Desktop: image behind, content on the right ---------- */
+@media screen and (min-width: 990px) {
+  .cta__card {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    aspect-ratio: 1400 / 650;
+  }
+
+  .cta__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    aspect-ratio: auto;
+  }
+
+  .cta__content {
+    width: var(--cta-content-width);
+    padding: var(--cta-pad-y) min(var(--cta-pad-x), 4.2vw);
+  }
+
+  .cta__heading--small {
+    font-size: clamp(2.8rem, 2.8vw, 4rem);
+  }
+  .cta__heading--medium {
+    font-size: clamp(3.4rem, 3.6vw, 5.2rem);
+  }
+  .cta__heading--large {
+    font-size: clamp(4rem, 4.45vw, 6.4rem);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cta__button,
+  .cta__chevron {
+    transition: none;
+  }
+
+  .cta__button:hover,
+  .cta__link:hover .cta__chevron {
+    transform: none;
+  }
+}
