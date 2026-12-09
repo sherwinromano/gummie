@@ -329,6 +329,33 @@
         "padding_top": 140,
         "padding_bottom": 140
       }
+    },
+    "cta_7bibFp": {
+      "type": "cta",
+      "name": "CTA",
+      "settings": {
+        "heading": "What makes us different from the rest",
+        "heading_size": "large",
+        "text": "<p>Every gummy is crafted with thoughtfully chosen ingredients and a flavor you'll actually look forward to. We keep our formulas simple and transparent, so you always know what goes into your daily routine.</p>",
+        "button_label": "Order now",
+        "button_link": "shopify://collections/all",
+        "secondary_label": "Learn more",
+        "secondary_link": "shopify://blogs/news",
+        "image": "shopify://shop_images/cta-image-section.webp",
+        "show_default_image": true,
+        "image_alt": "",
+        "blend_image": false,
+        "eager_load": false,
+        "layout": "full_width",
+        "content_width": 40,
+        "color_scheme": "",
+        "card_padding_x": 0,
+        "card_padding_y": 44,
+        "card_radius": 24,
+        "padding_top": 140,
+        "padding_bottom": 140,
+        "mobile_image_ratio": "4 / 3"
+      }
     }
   },
   "order": [
@@ -338,6 +365,7 @@
     "benefits_iz3dd8",
     "collapsible_content_y9WgVh",
     "partner_apps_hNR3dN",
-    "featured_blog_FjA98T"
+    "featured_blog_FjA98T",
+    "cta_7bibFp"
   ]
 }
