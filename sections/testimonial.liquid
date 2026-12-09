@@ -1,0 +1,367 @@
+{{ 'testimonial.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign blocks_count = section.blocks.size
+  assign autoscroll = section.settings.enable_autoscroll
+  assign groups = 1
+  assign repeat = 1
+
+  if autoscroll and blocks_count > 0
+    assign groups = 2
+    assign repeat = 8 | divided_by: blocks_count | plus: 1
+  endif
+
+  assign cards_per_group = blocks_count | times: repeat
+  assign duration = cards_per_group | times: section.settings.speed
+
+  assign modifiers = ''
+  unless autoscroll
+    assign modifiers = modifiers | append: ' testimonial--static'
+  endunless
+  if section.settings.scroll_direction == 'right'
+    assign modifiers = modifiers | append: ' testimonial--reverse'
+  endif
+  if section.settings.pause_on_hover
+    assign modifiers = modifiers | append: ' testimonial--pause-hover'
+  endif
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #Testimonial-{{ section.id }} {
+    --testimonial-gap: {{ section.settings.card_gap | divided_by: 10.0 }}rem;
+    --testimonial-radius: {{ section.settings.card_radius | divided_by: 10.0 }}rem;
+    --testimonial-duration: {{ duration }}s;
+    --testimonial-heading-size: {{ section.settings.heading_size | divided_by: 10.0 }}rem;
+    --testimonial-heading-size-mobile: {{ section.settings.heading_size_mobile | divided_by: 10.0 }}rem;
+    --testimonial-avatar-bg: {{ section.settings.avatar_background }};
+  }
+{%- endstyle -%}
+
+<div
+  id="Testimonial-{{ section.id }}"
+  class="testimonial color-{{ section.settings.color_scheme }} gradient{{ modifiers }}"
+>
+  <div class="section-{{ section.id }}-padding scroll-trigger animate--slide-in">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="testimonial__header">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="testimonial__heading">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="testimonial__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if blocks_count > 0 -%}
+      <div class="testimonial__marquee">
+        {%- for group in (1..groups) -%}
+          <ul
+            class="testimonial__track"
+            role="list"
+            {% if group > 1 %}
+              aria-hidden="true"
+            {% else %}
+              aria-label="{{ section.settings.heading | strip_html | escape }}"
+            {% endif %}
+          >
+            {%- for copy in (1..repeat) -%}
+              {%- for block in section.blocks -%}
+                {%- liquid
+                  assign fallback_number = forloop.index | minus: 1 | modulo: 4 | plus: 1
+                  assign fallback_file = 'testimonial-0' | append: fallback_number | append: '.webp'
+                -%}
+                <li
+                  class="testimonial__item color-{{ block.settings.color_scheme }} gradient testimonial__item-colored{% if copy > 1 %} testimonial__item--repeat{% endif %}"
+                  {% if group == 1 and copy == 1 %}
+                    {{ block.shopify_attributes }}
+                  {% endif %}
+                >
+                  <figure class="testimonial__card">
+                    {%- if block.settings.quote != blank -%}
+                      <blockquote class="testimonial__quote">
+                        <p>
+                          {%- if section.settings.show_quotation_marks -%}&ldquo;{%- endif -%}
+                          {{- block.settings.quote | escape -}}
+                          {%- if section.settings.show_quotation_marks -%}&rdquo;{%- endif -%}
+                        </p>
+                      </blockquote>
+                    {%- endif -%}
+
+                    <figcaption class="testimonial__author">
+                      <span class="testimonial__avatar">
+                        {%- if block.settings.author_image != blank -%}
+                          {{
+                            block.settings.author_image
+                            | image_url: width: 192
+                            | image_tag:
+                              width: 64,
+                              height: 64,
+                              widths: '64, 128, 192',
+                              sizes: '64px',
+                              loading: 'lazy',
+                              alt: block.settings.author_name
+                          }}
+                        {%- else -%}
+                          <img
+                            src="{{ fallback_file | asset_url }}"
+                            alt=""
+                            width="64"
+                            height="64"
+                            loading="lazy"
+                          >
+                        {%- endif -%}
+                      </span>
+                      <span class="testimonial__meta">
+                        {%- if block.settings.author_name != blank -%}
+                          <span class="testimonial__name">{{ block.settings.author_name | escape }}</span>
+                        {%- endif -%}
+                        {%- if block.settings.author_location != blank -%}
+                          <span class="testimonial__location">{{ block.settings.author_location | escape }}</span>
+                        {%- endif -%}
+                      </span>
+                    </figcaption>
+                  </figure>
+                </li>
+              {%- endfor -%}
+            {%- endfor -%}
+          </ul>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Testimonial",
+  "tag": "section",
+  "class": "section",
+  "limit": 1,
+  "max_blocks": 12,
+  "settings": [
+    { "type": "header", "content": "Content" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What our great customers say"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Real stories from people who fall asleep faster, wake up refreshed, and love the taste of every gummy.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quotation_marks",
+      "label": "Add quotation marks around quotes",
+      "default": true
+    },
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "checkbox",
+      "id": "enable_autoscroll",
+      "label": "Auto-scroll (marquee)",
+      "info": "When off, cards become a swipeable, scrollable row.",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "scroll_direction",
+      "label": "Scroll direction",
+      "options": [
+        { "value": "left", "label": "Right to left" },
+        { "value": "right", "label": "Left to right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per card",
+      "info": "Higher = slower.",
+      "min": 2,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Gap between cards",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (desktop)",
+      "min": 32,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    { "type": "header", "content": "Colors" },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "avatar_background",
+      "label": "Avatar background",
+      "info": "Fallback color for testimonial author images when no image is provided.",
+      "default": "#7f7fff"
+    },
+    { "type": "header", "content": "Spacing" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+    { "type": "header", "content": "Mobile" },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size (mobile)",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "The flavors are amazing, and my sleep quality has improved drastically!"
+        },
+        {
+          "type": "image_picker",
+          "id": "author_image",
+          "label": "Author photo"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author name",
+          "default": "Sophie Moore"
+        },
+        {
+          "type": "text",
+          "id": "author_location",
+          "label": "Author location",
+          "default": "San Francisco, CA"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "Card color scheme",
+          "default": "scheme-6"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial",
+      "category": "Gummie",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "These gummies taste great and work like magic. Highly recommend them!",
+            "author_name": "Lily Woods",
+            "author_location": "Los Angeles, CA"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I fall asleep faster and wake up feeling refreshed every single morning.",
+            "author_name": "Matt Cannon",
+            "author_location": "London, UK"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The flavors are amazing, and my sleep quality has improved drastically!",
+            "author_name": "Sophie Moore",
+            "author_location": "San Francisco, CA"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I'm finally sleeping through the night — these gummies are a total lifesaver!",
+            "author_name": "John Carter",
+            "author_location": "New York, NY"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

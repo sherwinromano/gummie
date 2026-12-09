@@ -26,7 +26,7 @@
 -%}
 {%- if section.settings.card_layout == 'gummie' -%}
   {{ 'section-featured-blog-gummie.css' | asset_url | stylesheet_tag }}
-  <div class="gummie-blog color-{{ section.settings.color_scheme }} gradient">
+  <div class="gummie-blog color-{{ section.settings.color_scheme }} gradient scroll-trigger animate--slide-in">
     <div class="page-width isolate section-{{ section.id }}-padding">
       {%- if section.settings.heading != blank or section.settings.description != blank -%}
         <div class="gummie-blog__header">
@@ -84,7 +84,7 @@
     </div>
   </div>
 {%- else -%}
-  <div class="blog color-{{ section.settings.color_scheme }} gradient{% if section.settings.heading == blank %} no-heading{% endif %}">
+  <div class="blog color-{{ section.settings.color_scheme }} gradient{% if section.settings.heading == blank %} no-heading{% endif %} scroll-trigger animate--slide-in">
     <div class="page-width-desktop isolate{% if posts_displayed < 3 %} page-width-tablet{% endif %} section-{{ section.id }}-padding">
       {%- unless section.settings.heading == blank -%}
         <div class="title-wrapper-with-link{% if posts_displayed > 2 %} title-wrapper--self-padded-tablet-down{% else %} title-wrapper--self-padded-mobile{% endif %} title-wrapper--no-top-margin">

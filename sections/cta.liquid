@@ -57,7 +57,7 @@
 {%- endstyle -%}
 
 <section class="cta cta-{{ section.id }}">
-  <div class="cta__wrapper{% if s.layout == 'page_width' %} page-width{% else %} cta__wrapper--full{% endif %} section-{{ section.id }}-padding">
+  <div class="cta__wrapper scroll-trigger animate--slide-in{% if s.layout == 'page_width' %} page-width{% else %} cta__wrapper--full{% endif %} section-{{ section.id }}-padding">
     <div class="cta__card color-{{ s.color_scheme }} gradient{% unless show_media %} cta__card--no-media{% endunless %}">
       {%- if show_media -%}
         <div class="cta__media">
