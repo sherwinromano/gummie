@@ -168,70 +168,6 @@
         "mobile_columns": "1"
       }
     },
-    "collapsible_content_y9WgVh": {
-      "type": "collapsible-content",
-      "blocks": {
-        "collapsible_row_wQ8jD7": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "How do I take them?",
-            "icon": "none",
-            "row_content": "<p>Take [X gummies] once a day, with or without food. For best results, make it part of your daily routine, like with breakfast or before bed. Please don't exceed the serving size on the label.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_nBxGYy": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Are they suitable for kids or teens?",
-            "icon": "none",
-            "row_content": "<p>Our gummies are formulated for [adults 18+ / ages X and up]. If you're thinking of giving them to a child or teen, we recommend checking with a pediatrician or healthcare professional first. Keep them out of reach of young children.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_wQPJE6": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "What ingredients are in them?",
-            "icon": "none",
-            "row_content": "<p>Each gummy contains [key active ingredients], along with [sweetener/base, e.g. pectin-based, no artificial colors]. You'll find the full ingredient list and allergen information on the product page and on the label. [Add: vegan / gluten-free / sugar-free claims only if accurate.]</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_NcCqf4": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "How soon can I expect to feel the effects?",
-            "icon": "none",
-            "row_content": "<p>Everyone is different, so timing varies. Most people find that consistent daily use over [X weeks] works best, as these supplements support your body gradually rather than working overnight. If you have questions about your results, our team is happy to help.</p>",
-            "page": ""
-          }
-        }
-      },
-      "block_order": [
-        "collapsible_row_wQ8jD7",
-        "collapsible_row_nBxGYy",
-        "collapsible_row_wQPJE6",
-        "collapsible_row_NcCqf4"
-      ],
-      "name": "t:sections.collapsible_content.presets.name",
-      "settings": {
-        "caption": "",
-        "heading": "Have questions?",
-        "heading_size": "h0",
-        "heading_alignment": "center",
-        "subheading": "<p>Everything you need to know about Gummie, from ingredients to how soon you'll feel the difference.</p>",
-        "layout": "cards",
-        "container_color_scheme": "scheme-1",
-        "toggle_active_color": "#8b8bff",
-        "color_scheme": "scheme-1",
-        "open_first_collapsible_row": true,
-        "image_ratio": "adapt",
-        "desktop_layout": "image_second",
-        "padding_top": 140,
-        "padding_bottom": 140
-      }
-    },
     "partner_apps_hNR3dN": {
       "type": "partner-apps",
       "blocks": {
@@ -356,6 +292,70 @@
         "padding_bottom": 140,
         "mobile_image_ratio": "4 / 3"
       }
+    },
+    "collapsible_content_y9WgVh": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_wQ8jD7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I take them?",
+            "icon": "none",
+            "row_content": "<p>Take [X gummies] once a day, with or without food. For best results, make it part of your daily routine, like with breakfast or before bed. Please don't exceed the serving size on the label.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_nBxGYy": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are they suitable for kids or teens?",
+            "icon": "none",
+            "row_content": "<p>Our gummies are formulated for [adults 18+ / ages X and up]. If you're thinking of giving them to a child or teen, we recommend checking with a pediatrician or healthcare professional first. Keep them out of reach of young children.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_wQPJE6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What ingredients are in them?",
+            "icon": "none",
+            "row_content": "<p>Each gummy contains [key active ingredients], along with [sweetener/base, e.g. pectin-based, no artificial colors]. You'll find the full ingredient list and allergen information on the product page and on the label. [Add: vegan / gluten-free / sugar-free claims only if accurate.]</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_NcCqf4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How soon can I expect to feel the effects?",
+            "icon": "none",
+            "row_content": "<p>Everyone is different, so timing varies. Most people find that consistent daily use over [X weeks] works best, as these supplements support your body gradually rather than working overnight. If you have questions about your results, our team is happy to help.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_wQ8jD7",
+        "collapsible_row_nBxGYy",
+        "collapsible_row_wQPJE6",
+        "collapsible_row_NcCqf4"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "Have questions?",
+        "heading_size": "h0",
+        "heading_alignment": "center",
+        "subheading": "<p>Everything you need to know about Gummie, from ingredients to how soon you'll feel the difference.</p>",
+        "layout": "cards",
+        "container_color_scheme": "scheme-1",
+        "toggle_active_color": "#8b8bff",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": true,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 140,
+        "padding_bottom": 140
+      }
     }
   },
   "order": [
@@ -363,9 +363,9 @@
     "cta_split_DqbA7z",
     "about_product_nFT4Qr",
     "benefits_iz3dd8",
-    "collapsible_content_y9WgVh",
     "partner_apps_hNR3dN",
+    "cta_7bibFp",
     "featured_blog_FjA98T",
-    "cta_7bibFp"
+    "collapsible_content_y9WgVh"
   ]
 }
