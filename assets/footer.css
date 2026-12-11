@@ -1,0 +1,259 @@
+.gm-footer {
+  display: block;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.gm-footer__card {
+  max-width: 140rem;
+  margin: 0 auto;
+  padding: 4.8rem 2.4rem;
+  border-radius: 40px;
+  color: rgb(var(--color-foreground));
+}
+
+.gm-footer__blocks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4rem;
+}
+
+.gm-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5rem;
+}
+
+.gm-footer__block {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-wrap: break-word;
+}
+
+.gm-footer__nav > .gm-footer__block {
+  flex: 1 1 18rem;
+}
+
+.gm-footer__logo {
+  display: block;
+}
+
+.gm-footer__logo img {
+  max-width: 100%;
+  height: auto;
+}
+
+.gm-footer__brand,
+.gm-footer__heading {
+  margin: 0 0 2.4rem;
+  color: rgb(var(--color-foreground));
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 125%;
+}
+
+.gm-footer__heading {
+  margin: 0;
+}
+
+.gm-footer__brand {
+  margin-bottom: 0;
+  font-size: 3.4rem;
+}
+
+.gm-footer__text,
+.gm-footer__menu,
+.gm-footer__policies {
+  font-size: 1.8rem;
+  line-height: 150%;
+  letter-spacing: normal;
+}
+
+.gm-footer__text p {
+  margin: 0 0 1.2rem;
+}
+
+.gm-footer__text a {
+  color: rgb(var(--color-foreground));
+  text-underline-offset: 0.3rem;
+}
+
+.gm-footer__menu {
+  display: grid;
+  gap: 1.2rem;
+  margin: 0;
+}
+
+.gm-footer__link {
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.gm-footer__link:hover,
+.gm-footer__link[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.gm-footer__social.list-social {
+  justify-content: flex-start;
+  margin: 0 0 0 -0.9rem;
+}
+
+.gm-footer__social .list-social__link {
+  padding: 0.9rem;
+}
+
+.gm-footer__social .list-social__link:hover .icon {
+  transform: translateY(-0.2rem);
+  transition: transform 0.2s ease-in-out;
+}
+
+.gm-footer__social .list-social__item .svg-wrapper {
+  height: 2.5rem;
+  width: 2.5rem;
+}
+
+.gm-footer__social .list-social__item .icon {
+  width: 100%;
+  height: 100%;
+}
+
+.gm-footer__newsletter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-top: 6.4rem;
+}
+
+.gm-footer__newsletter-heading {
+  margin: 0;
+  max-width: 100%;
+  color: rgb(var(--color-foreground));
+  font-size: 3.2rem;
+  line-height: 125%;
+  font-weight: 500;
+}
+
+.gm-footer__form {
+  width: 100%;
+  max-width: 42.8rem;
+}
+
+.gm-footer__pill {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  border-radius: 10rem;
+  background: #fff;
+}
+
+.gm-footer__pill:focus-within {
+  outline: 0.2rem solid rgb(var(--color-button));
+  outline-offset: 0.3rem;
+}
+
+.gm-footer__input,
+.gm-footer__input:focus-visible {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 0 1.6rem;
+  height: 4.9rem;
+  color: #3b3663;
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.gm-footer__input::placeholder {
+  color: #3b3663;
+}
+
+.gm-footer__button {
+  flex-shrink: 0;
+  height: 4.9rem;
+  padding: 0 2.4rem;
+  border: 0;
+  border-radius: 10rem;
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  font: inherit;
+  font-size: 1.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gm-footer__button:hover {
+  filter: brightness(0.92);
+}
+
+.gm-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2.4rem;
+  margin-top: 4.8rem;
+}
+
+.gm-footer__policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .gm-footer {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .gm-footer__newsletter-heading {
+    max-width: 50%;
+  }
+
+  .gm-footer__card {
+    padding: 6.4rem 5rem;
+    border-radius: 4rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .gm-footer__card {
+    padding: 8rem 9rem 11rem;
+  }
+
+  .gm-footer__blocks {
+    grid-template-columns: minmax(0, 36rem) auto;
+    justify-content: space-between;
+  }
+
+  .gm-footer__nav {
+    grid-column: 2;
+  }
+
+  .gm-footer__nav > .gm-footer__block {
+    flex: 0 1 auto;
+    min-width: 19.8rem;
+    max-width: 28rem;
+  }
+
+  .gm-footer__nav > .gm-footer__block--link-list,
+  .gm-footer__nav > .gm-footer__block--link_list {
+    min-width: 28rem;
+  }
+
+  .gm-footer__newsletter-heading {
+    font-size: 4.8rem;
+  }
+}
