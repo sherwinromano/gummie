@@ -32,7 +32,7 @@
 {%- if section.settings.layout_style == 'card' -%}
   {{ 'footer.css' | asset_url | stylesheet_tag }}
   <footer class="gm-footer section-{{ section.id }}-padding">
-    <div class="gm-footer__card color-{{ section.settings.color_scheme }} gradient">
+    <div class="gm-footer__card color-{{ section.settings.color_scheme }} gradient scroll-trigger animate--slide-in">
       {%- if section.blocks.size > 0 -%}
         {%- assign brand_html = '' -%}
         {%- assign nav_html = '' -%}
@@ -696,7 +696,7 @@
         { "value": "default", "label": "Dawn default" },
         { "value": "card", "label": "Gummie card" }
       ],
-      "default": "default"
+      "default": "card"
     },
     {
       "type": "header",
@@ -763,7 +763,7 @@
     {
       "type": "header",
       "content": "t:sections.all.spacing",
-      "visible_if": "{{ section.settings.layout_style == 'card' }}"
+      "visible_if": "{{ section.settings.layout_style == 'default' }}"
     },
     {
       "type": "range",
@@ -774,7 +774,7 @@
       "unit": "px",
       "label": "t:sections.footer.settings.margin_top.label",
       "default": 0,
-      "visible_if": "{{ section.settings.layout_style == 'card' }}"
+      "visible_if": "{{ section.settings.layout_style == 'default' }}"
     },
     {
       "type": "header",
