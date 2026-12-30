@@ -168,6 +168,28 @@
         "mobile_columns": "1"
       }
     },
+    "collections_section_GMxEWG": {
+      "type": "collections-section",
+      "name": "Collections",
+      "settings": {
+        "heading": "Find your perfect sleep companion",
+        "heading_tag": "h2",
+        "text": "<p>Unwind your way with sleep gummies in comforting flavors, made to be an easy, tasty part of your bedtime routine.</p>",
+        "collection": "featured-collections",
+        "products_to_show": 6,
+        "show_description": true,
+        "show_currency_code": true,
+        "cards_desktop": "2",
+        "card_radius": 28,
+        "icon_width": 32,
+        "blend_image": false,
+        "color_scheme": "",
+        "card_color_scheme": "",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "mobile_layout": "peek"
+      }
+    },
     "partner_apps_hNR3dN": {
       "type": "partner-apps",
       "blocks": {
@@ -432,6 +454,7 @@
     "cta_split_DqbA7z",
     "about_product_nFT4Qr",
     "benefits_iz3dd8",
+    "collections_section_GMxEWG",
     "partner_apps_hNR3dN",
     "testimonial_AYPtmy",
     "cta_7bibFp",
