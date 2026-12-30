@@ -1,0 +1,221 @@
+{{ 'collections-section.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'collections-section.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .collections-sections-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+    --cs-per-view: {{ section.settings.cards_desktop }};
+    --cs-radius: {{ section.settings.card_radius }}px;
+    --cs-icon-width: {{ section.settings.icon_width }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .collections-sections-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.products_to_show
+  assign heading_id = 'CollectionsSectionsHeading-' | append: section.id
+  assign slider_id = 'CollectionsSectionsSlider-' | append: section.id
+-%}
+
+<collections-sections-slider class="collections-sections collections-sections-{{ section.id }} collections-sections--mobile-{{ section.settings.mobile_layout }}{% if section.settings.blend_image %} collections-sections--blend{% endif %} color-{{ section.settings.color_scheme }} gradient">
+  <div class="collections-sections__inner scroll-trigger animate--slide-in">
+    <div class="collections-sections__intro">
+      {%- if section.settings.icon != blank -%}
+        {{
+          section.settings.icon
+          | image_url: width: 160
+          | image_tag: loading: 'lazy', class: 'collections-sections__icon', widths: '80, 160', sizes: '80px', alt: ''
+        }}
+      {%- else -%}
+        <svg class="collections-sections__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A6 6 0 0 1 12 2Z"/>
+          <path fill="currentColor" d="m17 4.5 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3Z"/>
+        </svg>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <{{ section.settings.heading_tag }} class="collections-sections__heading" id="{{ heading_id }}">
+          {{- section.settings.heading -}}
+        </{{ section.settings.heading_tag }}>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <div class="collections-sections__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      <div class="collections-sections__controls" data-controls hidden>
+        <button
+          type="button"
+          class="collections-sections__button"
+          data-prev
+          aria-controls="{{ slider_id }}"
+          aria-label="{{ 'general.slider.previous_slide' | t | escape }}"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="collections-sections__button"
+          data-next
+          aria-controls="{{ slider_id }}"
+          aria-label="{{ 'general.slider.next_slide' | t | escape }}"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <ul
+      class="collections-sections__track"
+      id="{{ slider_id }}"
+      data-track
+      role="list"
+      {% if section.settings.heading != blank %}
+        aria-labelledby="{{ heading_id }}"
+      {% endif %}
+    >
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: limit -%}
+          <li class="collections-sections__slide">
+            {%- render 'collections-section-card', product: product, settings: section.settings -%}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..3) -%}
+          <li class="collections-sections__slide">
+            {%- render 'collections-section-card', settings: section.settings, placeholder_index: forloop.index -%}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</collections-sections-slider>
+
+{% schema %}
+{
+  "name": "Collections",
+  "tag": "section",
+  "class": "section",
+  "limit": 1,
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "image_picker", "id": "icon", "label": "Icon", "info": "Leave empty to use the moon and star icon." },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Find your perfect sleep companion" },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Unwind your way with sleep gummies in comforting flavors, made to be an easy, tasty part of your bedtime routine.</p>"
+    },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    { "type": "checkbox", "id": "show_description", "label": "Show product description", "default": true },
+    { "type": "checkbox", "id": "show_currency_code", "label": "Show currency code", "default": true },
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select",
+      "id": "cards_desktop",
+      "label": "Cards in view on desktop",
+      "default": "2",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "icon_width",
+      "label": "Icon width",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "checkbox",
+      "id": "blend_image",
+      "label": "Blend white image backgrounds",
+      "info": "For product photos on solid white.",
+      "default": false
+    },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Section color scheme", "default": "scheme-1" },
+    { "type": "color_scheme", "id": "card_color_scheme", "label": "Card color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Spacing" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    { "type": "header", "content": "Mobile" },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile card width",
+      "default": "peek",
+      "options": [
+        { "value": "peek", "label": "Show part of next card" },
+        { "value": "full", "label": "One full card" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collections", "category": "Gummie" }]
+}
+{% endschema %}

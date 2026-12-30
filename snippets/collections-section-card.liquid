@@ -1,0 +1,69 @@
+{% comment %}
+  Product card for the collections-sections section.
+  Params: settings (section settings), product, placeholder_index
+{% endcomment %}
+{%- liquid
+  assign image = product.featured_image
+  assign description = product.metafields.custom.card_description.value | default: product.description
+  assign description = description | replace: '<', ' <' | strip_html | strip_newlines | strip | truncatewords: 16
+-%}
+
+<div class="collections-sections__card color-{{ settings.card_color_scheme }} gradient">
+  <div class="collections-sections__media">
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 900
+        | image_tag:
+          loading: 'lazy',
+          class: 'collections-sections__image',
+          widths: '250, 360, 500, 700, 900',
+          sizes: '(min-width: 990px) 33vw, (min-width: 750px) 45vw, 80vw'
+      }}
+    {%- else -%}
+      {%- liquid
+        assign index = placeholder_index | default: 1 | modulo: 3 | plus: 1
+        assign placeholder = 'product-' | append: index
+      -%}
+      {{ placeholder | placeholder_svg_tag: 'collections-sections__image placeholder-svg' }}
+    {%- endif -%}
+  </div>
+
+  <div class="collections-sections__info">
+    <h3 class="collections-sections__title">
+      {%- if product != blank -%}
+        <a class="collections-sections__link" href="{{ product.url }}">{{ product.title | escape }}</a>
+      {%- else -%}
+        {{ 'onboarding.product_title' | t }}
+      {%- endif -%}
+    </h3>
+
+    {%- if settings.show_description and description != blank -%}
+      <p class="collections-sections__description">{{ description }}</p>
+    {%- endif -%}
+
+    {%- if product != blank -%}
+      {%- liquid
+        if settings.show_currency_code
+          assign price = product.price_min | money_with_currency
+        else
+          assign price = product.price_min | money
+        endif
+      -%}
+      <p class="collections-sections__price">
+        {%- if product.price_varies -%}
+          {{ 'products.product.price.from_price_html' | t: price: price }}
+        {%- else -%}
+          {{ price }}
+        {%- endif -%}
+        {%- unless product.available %} &middot; {{ 'products.product.sold_out' | t }}{% endunless -%}
+      </p>
+    {%- endif -%}
+  </div>
+
+  <span class="collections-sections__arrow" aria-hidden="true">
+    <svg viewBox="0 0 16 16" focusable="false">
+      <path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </svg>
+  </span>
+</div>
