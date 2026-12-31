@@ -392,7 +392,7 @@
           "settings": {
             "heading": "How do I take them?",
             "icon": "none",
-            "row_content": "<p>Take [X gummies] once a day, with or without food. For best results, make it part of your daily routine, like with breakfast or before bed. Please don't exceed the serving size on the label.</p>",
+            "row_content": "<p>Take 1 once a day, with or without food. For best results, make it part of your daily routine, like with breakfast or before bed. Please don't exceed the serving size on the label.</p>",
             "page": ""
           }
         },
@@ -401,7 +401,7 @@
           "settings": {
             "heading": "Are they suitable for kids or teens?",
             "icon": "none",
-            "row_content": "<p>Our gummies are formulated for [adults 18+ / ages X and up]. If you're thinking of giving them to a child or teen, we recommend checking with a pediatrician or healthcare professional first. Keep them out of reach of young children.</p>",
+            "row_content": "<p>Our gummies are formulated for adults (18+ up). If you're thinking of giving them to a child or teen, we recommend checking with a pediatrician or healthcare professional first. Keep them out of reach of young children.</p>",
             "page": ""
           }
         },
