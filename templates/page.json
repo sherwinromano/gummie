@@ -365,7 +365,7 @@
         "link_url": "shopify://collections/all",
         "new_tab": true,
         "hover_effect": "zoom-overlay",
-        "overlay_opacity": 35,
+        "overlay_opacity": 65,
         "show_samples": true,
         "content_width": 1224,
         "heading_size_desktop": 60,
