@@ -9,14 +9,6 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "disabled": true,
-      "settings": {
-        "padding_top": 28,
-        "padding_bottom": 28
-      }
-    },
     "about_hero_VAHWaf": {
       "type": "about-hero",
       "name": "About hero",
@@ -320,8 +312,7 @@
           "settings": {
             "image": "shopify://shop_images/main-image.webp",
             "alt": "Swirls of violet and cream agate",
-            "link": "",
-            "color_scheme": ""
+            "link": ""
           }
         },
         "image_PecNb8": {
@@ -329,8 +320,7 @@
           "settings": {
             "image": "shopify://shop_images/image-banner-1.webp",
             "alt": "Two sugar-coated violet gummies on glass blocks",
-            "link": "",
-            "color_scheme": ""
+            "link": ""
           }
         },
         "image_Y6d8cU": {
@@ -338,8 +328,7 @@
           "settings": {
             "image": "shopify://shop_images/image-banner-3.webp",
             "alt": "Glass bowl of lavender salt",
-            "link": "",
-            "color_scheme": ""
+            "link": ""
           }
         },
         "image_CABDmK": {
@@ -347,8 +336,7 @@
           "settings": {
             "image": "shopify://shop_images/image-banner-2.webp",
             "alt": "Lavender salt crystals in glass dishes",
-            "link": "",
-            "color_scheme": "scheme-1"
+            "link": ""
           }
         },
         "image_ebc8j6": {
@@ -356,8 +344,7 @@
           "settings": {
             "image": "shopify://shop_images/image-banner-4.webp",
             "alt": "Close-up of amethyst crystals",
-            "link": "",
-            "color_scheme": ""
+            "link": ""
           }
         }
       },
@@ -398,7 +385,6 @@
     }
   },
   "order": [
-    "main",
     "about_hero_VAHWaf",
     "stats_NNfB7e",
     "about_cta_txGwWj",
