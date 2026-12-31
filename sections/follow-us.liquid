@@ -105,7 +105,7 @@
               {%- endif -%}
             </div>
 
-            <span class="follow-us__overlay color-{{ block.settings.color_scheme }}" aria-hidden="true">
+            <span class="follow-us__overlay" aria-hidden="true">
               <span class="follow-us__badge">
                 {{- 'icon-instagram.svg' | inline_asset_content -}}
               </span>
@@ -370,13 +370,6 @@
           "label": "Instagram post link",
           "info": "Leave blank to use your Instagram profile."
         },
-        {
-          "type": "color_scheme",
-          "id": "color_scheme",
-          "label": "Hover color scheme",
-          "info": "Button color tints the overlay. Button text color is used for the label.",
-          "default": "scheme-1"
-        }
       ]
     }
   ],
