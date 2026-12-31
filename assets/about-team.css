@@ -1,0 +1,202 @@
+.custom-about-team {
+  padding-top: calc(var(--about-team-pt) * 0.5);
+  padding-bottom: calc(var(--about-team-pb) * 0.5);
+}
+.custom-about-team--design {
+  --color-foreground: 19, 11, 61;
+  --color-background: 255, 255, 255;
+  background: #fff;
+  color: #130b3d;
+}
+.custom-about-team__inner {
+  max-width: 132.4rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+.custom-about-team__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  margin-bottom: 3.2rem;
+}
+.custom-about-team__heading {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(3.4rem, 4vw, 5.6rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+.custom-about-team__heading br {
+  display: none;
+}
+.custom-about-team__text {
+  max-width: 46rem;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: rgba(var(--color-foreground), 0.8);
+}
+.custom-about-team__text > * {
+  margin: 0;
+}
+.custom-about-team__text > * + * {
+  margin-top: 1rem;
+}
+.custom-about-team__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.6rem;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.custom-about-team__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7.2rem 2rem 44px;
+  border-radius: 3.6rem;
+  text-align: center;
+  color: rgb(var(--color-foreground));
+}
+.custom-about-team--design .custom-about-team__card {
+  --color-foreground: 19, 11, 61;
+  background: var(--about-team-card);
+  color: #130b3d;
+}
+.custom-about-team__arrow {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  transition: transform 0.2s ease;
+}
+.custom-about-team--design .custom-about-team__arrow {
+  background: var(--about-team-accent);
+  color: #fff;
+}
+a.custom-about-team__arrow:hover {
+  transform: scale(1.1);
+}
+.custom-about-team__media {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 12rem;
+  height: 12rem;
+  margin-bottom: 4rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #8286ff;
+}
+
+.custom-about-team__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.custom-about-team__name {
+  margin: 0;
+  color: inherit;
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.custom-about-team__role {
+  margin: 0.4rem 0 0;
+  font-size: 1.8rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: rgba(var(--color-foreground), 0.8);
+}
+.custom-about-team__socials {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.custom-about-team__social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  color: inherit;
+  transition: opacity 0.2s ease;
+}
+a.custom-about-team__social:hover {
+  opacity: 0.65;
+}
+.custom-about-team__social svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  fill: currentColor;
+}
+.custom-about-team a:focus-visible {
+  outline: 0.2rem solid currentColor;
+  outline-offset: 0.3rem;
+}
+@media screen and (min-width: 750px) {
+  .custom-about-team {
+    padding-top: calc(var(--about-team-pt) * 0.75);
+    padding-bottom: calc(var(--about-team-pb) * 0.75);
+  }
+  .custom-about-team__inner {
+    padding: 0 5rem;
+  }
+  .custom-about-team__heading br {
+    display: inline;
+  }
+  .custom-about-team__header {
+    margin-bottom: 4.4rem;
+  }
+  .custom-about-team__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.4rem;
+    max-width: none;
+  }
+}
+@media screen and (min-width: 990px) {
+  .custom-about-team {
+    padding-top: var(--about-team-pt);
+    padding-bottom: var(--about-team-pb);
+  }
+  .custom-about-team__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6rem;
+  }
+  .custom-about-team__text {
+    flex: 0 1 46rem;
+  }
+  .custom-about-team__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .custom-about-team__arrow,
+  .custom-about-team__social {
+    transition: none;
+  }
+}
