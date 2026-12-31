@@ -1,12 +1,409 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-page",
+      "disabled": true,
       "settings": {
         "padding_top": 28,
         "padding_bottom": 28
       }
+    },
+    "about_hero_VAHWaf": {
+      "type": "about-hero",
+      "name": "About hero",
+      "settings": {
+        "heading": "About us.",
+        "text": "<p>Gummie makes bedtime something to look forward to, with tasty gummies designed to fit into your nightly routine and help you unwind.</p>",
+        "button_label": "Order now",
+        "button_link": "shopify://collections/all",
+        "link_label": "Learn more",
+        "link_url": "shopify://collections",
+        "show_default_image": true,
+        "max_width": 1400,
+        "desktop_height": 760,
+        "card_radius": 40,
+        "heading_size_desktop": 72,
+        "color_scheme": "",
+        "section_color_scheme": "",
+        "side_gap": 20,
+        "padding_top": 40,
+        "padding_bottom": 80,
+        "heading_size_mobile": 44
+      }
+    },
+    "stats_NNfB7e": {
+      "type": "stats",
+      "blocks": {
+        "stat_pctkmz": {
+          "type": "stat",
+          "settings": {
+            "number": "98",
+            "suffix": "%",
+            "label": "Customer\nsatisfaction",
+            "use_block_scheme": false,
+            "color_scheme": ""
+          }
+        },
+        "stat_GtT7NB": {
+          "type": "stat",
+          "settings": {
+            "number": "30",
+            "suffix": "+",
+            "label": "Countries\navailable",
+            "use_block_scheme": false,
+            "color_scheme": ""
+          }
+        },
+        "stat_kGJmmW": {
+          "type": "stat",
+          "settings": {
+            "number": "24",
+            "suffix": "+",
+            "label": "Years of\nexperience",
+            "use_block_scheme": false,
+            "color_scheme": ""
+          }
+        },
+        "stat_qmMeH8": {
+          "type": "stat",
+          "settings": {
+            "number": "100",
+            "suffix": "%",
+            "label": "Natural\ningredients",
+            "use_block_scheme": false,
+            "color_scheme": ""
+          }
+        }
+      },
+      "block_order": [
+        "stat_pctkmz",
+        "stat_GtT7NB",
+        "stat_kGJmmW",
+        "stat_qmMeH8"
+      ],
+      "name": "Stats",
+      "settings": {
+        "accessible_label": "Our numbers",
+        "number_size": 80,
+        "color_scheme": "",
+        "use_custom_colors": true,
+        "number_color": "#140C40",
+        "label_color": "#3D3766",
+        "suffix_color": "#8086FF",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "columns_mobile": "2"
+      }
+    },
+    "about_cta_txGwWj": {
+      "type": "about-cta",
+      "name": "About CTA",
+      "settings": {
+        "heading": "Our mission is to bring better sleep to everyone",
+        "text": "<p>We make tasty gummies that fit easily into your nightly routine, so winding down feels like something to look forward to.</p>",
+        "button_label": "Order now",
+        "button_link": "shopify://collections/all",
+        "show_default_image": true,
+        "blend_image": true,
+        "max_width": 1400,
+        "desktop_height": 870,
+        "card_radius": 40,
+        "heading_size_desktop": 60,
+        "color_scheme": "",
+        "section_color_scheme": "",
+        "side_gap": 16,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "heading_size_mobile": 36
+      }
+    },
+    "about_team_fLGqBP": {
+      "type": "about-team",
+      "blocks": {
+        "member_YWHRAK": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/john-carter.webp",
+            "name": "John Carter",
+            "role": "CEO & Founder",
+            "profile_link": "shopify://pages/about",
+            "facebook_url": "https://www.facebook.com/shopify",
+            "x_url": "https://www.x.com/shopify",
+            "instagram_url": "https://www.instagram.com/shopify",
+            "linkedin_url": "https://www.linkedin.com/shopify",
+            "color_scheme": ""
+          }
+        },
+        "member_6iP4i6": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/sophie-moore.webp",
+            "name": "Sophie Moore",
+            "role": "Chief Operating Officer",
+            "profile_link": "shopify://pages/about",
+            "facebook_url": "https://www.facebook.com/shopify",
+            "x_url": "https://www.x.com/shopify",
+            "instagram_url": "https://www.instagram.com/shopify",
+            "linkedin_url": "https://www.linkedin.com/shopify",
+            "color_scheme": ""
+          }
+        },
+        "member_TbQ8bw": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/matt-cannon.webp",
+            "name": "Matt Cannon",
+            "role": "Chief Marketing Officer",
+            "profile_link": "shopify://pages/about",
+            "facebook_url": "https://www.facebook.com/shopify",
+            "x_url": "https://www.x.com/shopify",
+            "instagram_url": "https://www.instagram.com/shopify",
+            "linkedin_url": "https://www.linkedin.com/shopify",
+            "color_scheme": ""
+          }
+        },
+        "member_kHKqTm": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/lily-woods.webp",
+            "name": "Lilly Woods",
+            "role": "Chief Scientific Officer",
+            "profile_link": "shopify://pages/about",
+            "facebook_url": "https://www.facebook.com/shopify",
+            "x_url": "https://www.x.com/shopify",
+            "instagram_url": "https://www.instagram.com/shopify",
+            "linkedin_url": "https://www.linkedin.com/shopify",
+            "color_scheme": ""
+          }
+        },
+        "member_LnfVb7": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/andy-smith.webp",
+            "name": "Andy Smith",
+            "role": "Chief Product Officer",
+            "profile_link": "shopify://pages/about",
+            "facebook_url": "https://www.facebook.com/shopify",
+            "x_url": "https://www.x.com/shopify",
+            "instagram_url": "https://www.instagram.com/shopify",
+            "linkedin_url": "https://www.linkedin.com/shopify",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "member_izCwnQ": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/sandy-houston.webp",
+            "name": "Sandy Houston",
+            "role": "Quality Director",
+            "profile_link": "shopify://pages/about",
+            "facebook_url": "https://www.facebook.com/shopify",
+            "x_url": "https://www.x.com/shopify",
+            "instagram_url": "https://www.instagram.com/shopify",
+            "linkedin_url": "https://www.linkedin.com/shopify",
+            "color_scheme": ""
+          }
+        }
+      },
+      "block_order": [
+        "member_YWHRAK",
+        "member_6iP4i6",
+        "member_TbQ8bw",
+        "member_kHKqTm",
+        "member_LnfVb7",
+        "member_izCwnQ"
+      ],
+      "name": "About team",
+      "settings": {
+        "heading": "Meet the team\nbehind our company",
+        "text": "<p>From sleep science to quality testing, we are a small team with one shared goal: making gummies that are easy to enjoy and help your evenings feel calmer.</p>",
+        "enlarge_small_photos": false,
+        "use_design_colors": true,
+        "color_scheme": "scheme-1",
+        "card_background": "#f7f6ff",
+        "accent_color": "#8286ff",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "partner_apps_EK6eak": {
+      "type": "partner-apps",
+      "blocks": {
+        "partner_zbgFbk": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "mealjoy.svg",
+            "alt": "Mealjoy",
+            "link": ""
+          }
+        },
+        "partner_X9VwEj": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "eatfast.svg",
+            "alt": "Eatfast",
+            "link": ""
+          }
+        },
+        "partner_XPwwtD": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "feastflet.svg",
+            "alt": "Feastflet",
+            "link": ""
+          }
+        },
+        "partner_hWfCyj": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "bitevan.svg",
+            "alt": "Bitevan",
+            "link": ""
+          }
+        },
+        "partner_APaTzA": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "dishhub.svg",
+            "alt": "Dishhub",
+            "link": ""
+          }
+        },
+        "partner_AqHHhq": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "freshto.svg",
+            "alt": "Freshto",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "partner_zbgFbk",
+        "partner_X9VwEj",
+        "partner_XPwwtD",
+        "partner_hWfCyj",
+        "partner_APaTzA",
+        "partner_AqHHhq"
+      ],
+      "name": "Partner apps",
+      "settings": {
+        "heading": "Order through your favorite apps",
+        "columns_desktop": 3,
+        "margin_horizontal": 16,
+        "border_radius": 40,
+        "heading_size": 56,
+        "logo_height": 32,
+        "color_scheme": "scheme-2835509f-0bd0-4c8d-99e2-0f394f7a8e5e",
+        "card_padding_top": 140,
+        "card_padding_bottom": 140,
+        "card_padding_horizontal": 80,
+        "section_padding_top": 80,
+        "section_padding_bottom": 80,
+        "mobile_columns": 2
+      }
+    },
+    "follow_us_bEa7BT": {
+      "type": "follow-us",
+      "blocks": {
+        "image_i7nyxE": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/main-image.webp",
+            "alt": "Swirls of violet and cream agate",
+            "link": "",
+            "color_scheme": ""
+          }
+        },
+        "image_PecNb8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image-banner-1.webp",
+            "alt": "Two sugar-coated violet gummies on glass blocks",
+            "link": "",
+            "color_scheme": ""
+          }
+        },
+        "image_Y6d8cU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image-banner-3.webp",
+            "alt": "Glass bowl of lavender salt",
+            "link": "",
+            "color_scheme": ""
+          }
+        },
+        "image_CABDmK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image-banner-2.webp",
+            "alt": "Lavender salt crystals in glass dishes",
+            "link": "",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "image_ebc8j6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image-banner-4.webp",
+            "alt": "Close-up of amethyst crystals",
+            "link": "",
+            "color_scheme": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_i7nyxE",
+        "image_PecNb8",
+        "image_Y6d8cU",
+        "image_CABDmK",
+        "image_ebc8j6"
+      ],
+      "name": "Follow us",
+      "settings": {
+        "heading": "Follow us on Instagram",
+        "description": "<p>Bedtime rituals, behind-the-scenes moments and first looks at new flavors. Follow along for gentle ideas to help you wind down.</p>",
+        "button_label": "Order now",
+        "button_url": "shopify://collections/all",
+        "link_text": "Learn more",
+        "link_url": "shopify://collections/all",
+        "new_tab": true,
+        "hover_effect": "zoom-overlay",
+        "overlay_opacity": 35,
+        "show_samples": true,
+        "content_width": 1224,
+        "heading_size_desktop": 60,
+        "text_size": 18,
+        "gap_desktop": 28,
+        "radius_desktop": 32,
+        "button_radius": 40,
+        "color_scheme": "",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "heading_size_mobile": 36,
+        "gap_mobile": 12,
+        "radius_mobile": 20,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main",
+    "about_hero_VAHWaf",
+    "stats_NNfB7e",
+    "about_cta_txGwWj",
+    "about_team_fLGqBP",
+    "partner_apps_EK6eak",
+    "follow_us_bEa7BT"
+  ]
 }

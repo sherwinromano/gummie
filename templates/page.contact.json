@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -16,10 +25,238 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "collapsible_content_BXHQJm": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_Uc4KYa": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I take them?",
+            "icon": "none",
+            "row_content": "<p>Take 1 once a day, with or without food. For best results, make it part of your daily routine, like with breakfast or before bed. Please don't exceed the serving size on the label.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_WVg3zi": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are they suitable for kids or teens?",
+            "icon": "none",
+            "row_content": "<p>Our gummies are formulated for adults (18+ up). If you're thinking of giving them to a child or teen, we recommend checking with a pediatrician or healthcare professional first. Keep them out of reach of young children.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_9ErbQB": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What ingredients are in them?",
+            "icon": "none",
+            "row_content": "<p>Each gummy contains [key active ingredients], along with [sweetener/base, e.g. pectin-based, no artificial colors]. You'll find the full ingredient list and allergen information on the product page and on the label. [Add: vegan / gluten-free / sugar-free claims only if accurate.]</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_LFnf6U": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How soon can I expect to feel the effects?",
+            "icon": "none",
+            "row_content": "<p>Everyone is different, so timing varies. Most people find that consistent daily use over [X weeks] works best, as these supplements support your body gradually rather than working overnight. If you have questions about your results, our team is happy to help.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_Uc4KYa",
+        "collapsible_row_WVg3zi",
+        "collapsible_row_9ErbQB",
+        "collapsible_row_LFnf6U"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "Have questions?",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "subheading": "<h3>Everything you need to know about Gummie, from ingredients to how soon you'll feel the difference.</h3>",
+        "layout": "cards",
+        "container_color_scheme": "",
+        "toggle_active_color": "#8B8BFF",
+        "color_scheme": "",
+        "open_first_collapsible_row": true,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "partner_apps_mbEYMb": {
+      "type": "partner-apps",
+      "blocks": {
+        "partner_kwKXkM": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "mealjoy.svg",
+            "alt": "Mealjoy",
+            "link": ""
+          }
+        },
+        "partner_WpWKnY": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "eatfast.svg",
+            "alt": "Eatfast",
+            "link": ""
+          }
+        },
+        "partner_3RANkg": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "feastflet.svg",
+            "alt": "Feastflet",
+            "link": ""
+          }
+        },
+        "partner_4teETC": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "bitevan.svg",
+            "alt": "Bitevan",
+            "link": ""
+          }
+        },
+        "partner_fJjhdQ": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "dishhub.svg",
+            "alt": "Dishhub",
+            "link": ""
+          }
+        },
+        "partner_mpTYXF": {
+          "type": "partner",
+          "settings": {
+            "icon_asset": "freshto.svg",
+            "alt": "Freshto",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "partner_kwKXkM",
+        "partner_WpWKnY",
+        "partner_3RANkg",
+        "partner_4teETC",
+        "partner_fJjhdQ",
+        "partner_mpTYXF"
+      ],
+      "name": "Partner apps",
+      "settings": {
+        "heading": "Order through your favorite apps",
+        "columns_desktop": 3,
+        "margin_horizontal": 16,
+        "border_radius": 40,
+        "heading_size": 56,
+        "logo_height": 32,
+        "color_scheme": "scheme-2835509f-0bd0-4c8d-99e2-0f394f7a8e5e",
+        "card_padding_top": 140,
+        "card_padding_bottom": 140,
+        "card_padding_horizontal": 80,
+        "section_padding_top": 80,
+        "section_padding_bottom": 80,
+        "mobile_columns": 2
+      }
+    },
+    "follow_us_i4nTCb": {
+      "type": "follow-us",
+      "blocks": {
+        "image_h3pAHc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/main-image.webp",
+            "alt": "Swirls of violet and cream agate",
+            "link": "",
+            "color_scheme": ""
+          }
+        },
+        "image_XQd9cU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image-banner-1.webp",
+            "alt": "Two sugar-coated violet gummies on glass blocks",
+            "link": "",
+            "color_scheme": ""
+          }
+        },
+        "image_7CCYDT": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image-banner-3.webp",
+            "alt": "Glass bowl of lavender salt",
+            "link": "",
+            "color_scheme": ""
+          }
+        },
+        "image_kyLdaz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image-banner-2.webp",
+            "alt": "Lavender salt crystals in glass dishes",
+            "link": "",
+            "color_scheme": ""
+          }
+        },
+        "image_EyVAmH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image-banner-4.webp",
+            "alt": "Close-up of amethyst crystals",
+            "link": "",
+            "color_scheme": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_h3pAHc",
+        "image_XQd9cU",
+        "image_7CCYDT",
+        "image_kyLdaz",
+        "image_EyVAmH"
+      ],
+      "name": "Follow us",
+      "settings": {
+        "heading": "Follow us on Instagram",
+        "description": "<p>Bedtime rituals, behind-the-scenes moments and first looks at new flavors. Follow along for gentle ideas to help you wind down.</p>",
+        "button_label": "Order now",
+        "button_url": "shopify://collections/all",
+        "link_text": "Learn more",
+        "link_url": "shopify://collections/all",
+        "new_tab": true,
+        "hover_effect": "zoom-overlay",
+        "overlay_opacity": 35,
+        "show_samples": true,
+        "content_width": 1224,
+        "heading_size_desktop": 60,
+        "text_size": 18,
+        "gap_desktop": 28,
+        "radius_desktop": 32,
+        "button_radius": 40,
+        "color_scheme": "",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "heading_size_mobile": 36,
+        "gap_mobile": 12,
+        "radius_mobile": 20,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56
+      }
     }
   },
   "order": [
     "main",
-    "form"
+    "form",
+    "collapsible_content_BXHQJm",
+    "partner_apps_mbEYMb",
+    "follow_us_i4nTCb"
   ]
 }
