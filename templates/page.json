@@ -88,9 +88,9 @@
         "number_size": 80,
         "color_scheme": "",
         "use_custom_colors": true,
-        "number_color": "#140C40",
-        "label_color": "#3D3766",
-        "suffix_color": "#8086FF",
+        "number_color": "#140c40",
+        "label_color": "#3d3766",
+        "suffix_color": "#8086ff",
         "padding_top": 80,
         "padding_bottom": 80,
         "columns_mobile": "2"
@@ -125,21 +125,21 @@
           "type": "member",
           "settings": {
             "image": "shopify://shop_images/john-carter.webp",
-            "name": "John Carter",
+            "name": "Daniel Brooks",
             "role": "CEO & Founder",
             "profile_link": "shopify://pages/about",
             "facebook_url": "https://www.facebook.com/shopify",
             "x_url": "https://www.x.com/shopify",
             "instagram_url": "https://www.instagram.com/shopify",
             "linkedin_url": "https://www.linkedin.com/shopify",
-            "color_scheme": ""
+            "color_scheme": "scheme-1"
           }
         },
         "member_6iP4i6": {
           "type": "member",
           "settings": {
             "image": "shopify://shop_images/sophie-moore.webp",
-            "name": "Sophie Moore",
+            "name": "Hannah Alvarez",
             "role": "Chief Operating Officer",
             "profile_link": "shopify://pages/about",
             "facebook_url": "https://www.facebook.com/shopify",
@@ -153,7 +153,7 @@
           "type": "member",
           "settings": {
             "image": "shopify://shop_images/matt-cannon.webp",
-            "name": "Matt Cannon",
+            "name": "Devon Grant",
             "role": "Chief Marketing Officer",
             "profile_link": "shopify://pages/about",
             "facebook_url": "https://www.facebook.com/shopify",
@@ -167,7 +167,7 @@
           "type": "member",
           "settings": {
             "image": "shopify://shop_images/lily-woods.webp",
-            "name": "Lilly Woods",
+            "name": "Claire Lindholm",
             "role": "Chief Scientific Officer",
             "profile_link": "shopify://pages/about",
             "facebook_url": "https://www.facebook.com/shopify",
@@ -181,7 +181,7 @@
           "type": "member",
           "settings": {
             "image": "shopify://shop_images/andy-smith.webp",
-            "name": "Andy Smith",
+            "name": "Kevin Park",
             "role": "Chief Product Officer",
             "profile_link": "shopify://pages/about",
             "facebook_url": "https://www.facebook.com/shopify",
@@ -195,7 +195,7 @@
           "type": "member",
           "settings": {
             "image": "shopify://shop_images/sandy-houston.webp",
-            "name": "Sandy Houston",
+            "name": "Rachel Bennett",
             "role": "Quality Director",
             "profile_link": "shopify://pages/about",
             "facebook_url": "https://www.facebook.com/shopify",
