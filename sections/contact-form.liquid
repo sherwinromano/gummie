@@ -14,124 +14,238 @@
   }
 {%- endstyle -%}
 
+{%- liquid
+  assign is_split = false
+  if section.settings.layout == 'split'
+    assign is_split = true
+  endif
+
+  assign name_label = 'templates.contact.form.name' | t
+  assign email_label = 'templates.contact.form.email' | t
+  assign phone_label = 'templates.contact.form.phone' | t
+  assign message_label = 'templates.contact.form.comment' | t
+  assign button_label = 'templates.contact.form.send' | t
+  assign name_placeholder = name_label
+  assign email_placeholder = email_label
+  assign phone_placeholder = phone_label
+  assign message_placeholder = message_label
+  assign phone_pattern = '[0-9\-]*'
+  assign message_rows = 10
+
+  if is_split
+    assign name_label = section.settings.name_label | default: name_label
+    assign email_label = section.settings.email_label | default: email_label
+    assign phone_label = section.settings.phone_label | default: phone_label
+    assign message_label = section.settings.message_label | default: message_label
+    assign button_label = section.settings.button_label | default: button_label
+    assign name_placeholder = section.settings.name_placeholder | default: name_label
+    assign email_placeholder = section.settings.email_placeholder | default: email_label
+    assign phone_placeholder = section.settings.phone_placeholder | default: phone_label
+    assign message_placeholder = section.settings.message_placeholder | default: message_label
+    assign phone_pattern = '[0-9+\(\)\- ]*'
+    assign message_rows = 3
+  endif
+-%}
+
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="contact page-width page-width--narrow section-{{ section.id }}-padding">
-    {%- if section.settings.heading != blank -%}
-      <h2 class="title title-wrapper--no-top-margin inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-        {{ section.settings.heading }}
-      </h2>
-    {%- else -%}
-      <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
-    {%- endif -%}
-    {%- liquid
-      assign contact_form_class = 'isolate'
-      if settings.animations_reveal_on_scroll
-        assign contact_form_class = 'isolate scroll-trigger animate--slide-in'
-      endif
-    -%}
-    {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
-      {%- if form.posted_successfully? -%}
-        <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
-          {{- 'icon-success.svg' | inline_asset_content -}}
-          {{ 'templates.contact.form.post_success' | t }}
-        </h2>
-      {%- elsif form.errors -%}
-        <div class="form__message">
-          <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
-            {{- 'icon-error.svg' | inline_asset_content -}}
-            {{ 'templates.contact.form.error_heading' | t }}
+  <div class="contact {% if is_split %}contact--split{% else %}page-width page-width--narrow{% endif %} section-{{ section.id }}-padding">
+    <div
+      class="contact__panel"
+      {% if is_split %}
+        style="--contact-panel-color: {{ section.settings.panel_color }};"
+      {% endif %}
+    >
+      <div class="contact__info">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="title title-wrapper--no-top-margin inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+            {{ section.settings.heading }}
           </h2>
-        </div>
-        <ul class="form-status-list caption-large" role="list">
-          <li>
-            <a href="#ContactForm-email" class="link">
-              {{ form.errors.translated_fields.email | capitalize }}
-              {{ form.errors.messages.email }}
-            </a>
-          </li>
-        </ul>
-      {%- endif -%}
-      <div class="contact__fields">
-        <div class="field">
-          <input
-            class="field__input"
-            autocomplete="name"
-            type="text"
-            id="ContactForm-name"
-            name="contact[{{ 'templates.contact.form.name' | t }}]"
-            value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
-            placeholder="{{ 'templates.contact.form.name' | t }}"
-          >
-          <label class="field__label" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
-        </div>
-        <div class="field field--with-error">
-          <input
-            autocomplete="email"
-            type="email"
-            id="ContactForm-email"
-            class="field__input"
-            name="contact[email]"
-            spellcheck="false"
-            autocapitalize="off"
-            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
-            aria-required="true"
-            {% if form.errors contains 'email' %}
-              aria-invalid="true"
-              aria-describedby="ContactForm-email-error"
-            {% endif %}
-            placeholder="{{ 'templates.contact.form.email' | t }}"
-          >
-          <label class="field__label" for="ContactForm-email">
-            {{- 'templates.contact.form.email' | t }}
-            <span aria-hidden="true">*</span></label
-          >
-          {%- if form.errors contains 'email' -%}
-            <small class="contact__field-error" id="ContactForm-email-error">
-              <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
-              <span class="form__message">
-                <span class="svg-wrapper">
-                  {{- 'icon-error.svg' | inline_asset_content -}}
-                </span>
-                {{- form.errors.translated_fields.email | capitalize }}
-                {{ form.errors.messages.email -}}
-              </span>
-            </small>
+        {%- else -%}
+          <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
+        {%- endif -%}
+        {%- if is_split -%}
+          {%- if section.settings.description != blank -%}
+            <div class="contact__description rte">{{ section.settings.description }}</div>
           {%- endif -%}
-        </div>
+          {%- if section.settings.contact_email != blank or section.settings.contact_phone != blank -%}
+            <ul class="contact__details list-unstyled" role="list">
+              {%- if section.settings.contact_email != blank -%}
+                <li class="contact__detail">
+                  <svg
+                    class="contact__icon"
+                    viewBox="0 0 32 28"
+                    width="32"
+                    height="28"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path fill="currentColor" d="M3 2h26a3 3 0 0 1 2.3 1.1L16 14 .7 3.1A3 3 0 0 1 3 2Zm-3 4.4 16 11.4L32 6.4V23a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/>
+                  </svg>
+                  <div>
+                    <span class="contact__detail-label">{{ section.settings.contact_email_label | escape }}</span>
+                    <a class="contact__detail-link" href="mailto:{{ section.settings.contact_email | escape }}">
+                      {{- section.settings.contact_email | escape -}}
+                    </a>
+                  </div>
+                </li>
+              {%- endif -%}
+              {%- if section.settings.contact_phone != blank -%}
+                {%- assign phone_href = section.settings.contact_phone
+                  | remove: ' '
+                  | remove: '('
+                  | remove: ')'
+                  | remove: '-'
+                -%}
+                <li class="contact__detail">
+                  <svg
+                    class="contact__icon"
+                    viewBox="0 0 24 24"
+                    width="32"
+                    height="32"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1Z"/>
+                  </svg>
+                  <div>
+                    <span class="contact__detail-label">{{ section.settings.contact_phone_label | escape }}</span>
+                    <a class="contact__detail-link" href="tel:{{ phone_href | escape }}">
+                      {{- section.settings.contact_phone | escape -}}
+                    </a>
+                  </div>
+                </li>
+              {%- endif -%}
+            </ul>
+          {%- endif -%}
+        {%- endif -%}
       </div>
-      <div class="field">
-        <input
-          type="tel"
-          id="ContactForm-phone"
-          class="field__input"
-          autocomplete="tel"
-          name="contact[{{ 'templates.contact.form.phone' | t }}]"
-          pattern="[0-9\-]*"
-          value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
-          placeholder="{{ 'templates.contact.form.phone' | t }}"
-        >
-        <label class="field__label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
-      </div>
-      <div class="field">
-        <textarea
-          rows="10"
-          id="ContactForm-body"
-          class="text-area field__input"
-          name="contact[{{ 'templates.contact.form.comment' | t }}]"
-          placeholder="{{ 'templates.contact.form.comment' | t }}"
-        >
+      <div class="contact__card">
+        {%- liquid
+          assign contact_form_class = 'isolate'
+          if settings.animations_reveal_on_scroll
+            assign contact_form_class = 'isolate scroll-trigger animate--slide-in'
+          endif
+        -%}
+        {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
+          {%- if form.posted_successfully? -%}
+            <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
+              {{- 'icon-success.svg' | inline_asset_content -}}
+              {{ 'templates.contact.form.post_success' | t }}
+            </h2>
+          {%- elsif form.errors -%}
+            <div class="form__message">
+              <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
+                {{- 'icon-error.svg' | inline_asset_content -}}
+                {{ 'templates.contact.form.error_heading' | t }}
+              </h2>
+            </div>
+            <ul class="form-status-list caption-large" role="list">
+              <li>
+                <a href="#ContactForm-email" class="link">
+                  {{ form.errors.translated_fields.email | capitalize }}
+                  {{ form.errors.messages.email }}
+                </a>
+              </li>
+            </ul>
+          {%- endif -%}
+          <div class="contact__fields">
+            <div class="field contact__field--half">
+              <input
+                class="field__input"
+                autocomplete="name"
+                type="text"
+                id="ContactForm-name"
+                name="contact[{{ 'templates.contact.form.name' | t }}]"
+                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                placeholder="{{ name_placeholder | escape }}"
+              >
+              <label class="field__label" for="ContactForm-name">{{ name_label | escape }}</label>
+            </div>
+            <div class="field field--with-error contact__field--half">
+              <input
+                autocomplete="email"
+                type="email"
+                id="ContactForm-email"
+                class="field__input"
+                name="contact[email]"
+                spellcheck="false"
+                autocapitalize="off"
+                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                aria-required="true"
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true"
+                  aria-describedby="ContactForm-email-error"
+                {% endif %}
+                placeholder="{{ email_placeholder | escape }}"
+              >
+              <label class="field__label" for="ContactForm-email">
+                {{- email_label | escape }}
+                <span aria-hidden="true">*</span></label
+              >
+              {%- if form.errors contains 'email' -%}
+                <small class="contact__field-error" id="ContactForm-email-error">
+                  <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+                  <span class="form__message">
+                    <span class="svg-wrapper">
+                      {{- 'icon-error.svg' | inline_asset_content -}}
+                    </span>
+                    {{- form.errors.translated_fields.email | capitalize }}
+                    {{ form.errors.messages.email -}}
+                  </span>
+                </small>
+              {%- endif -%}
+            </div>
+          </div>
+          <div class="field{% if is_split and section.settings.show_subject %} contact__field--half{% endif %}">
+            <input
+              type="tel"
+              id="ContactForm-phone"
+              class="field__input"
+              autocomplete="tel"
+              name="contact[{{ 'templates.contact.form.phone' | t }}]"
+              pattern="{{ phone_pattern }}"
+              value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+              placeholder="{{ phone_placeholder | escape }}"
+            >
+            <label class="field__label" for="ContactForm-phone">{{ phone_label | escape }}</label>
+          </div>
+          {%- if is_split and section.settings.show_subject -%}
+            <div class="field contact__field--half">
+              <input
+                type="text"
+                id="ContactForm-subject"
+                class="field__input"
+                name="contact[Subject]"
+                value="{{ form.subject | escape }}"
+                placeholder="{{ section.settings.subject_placeholder | escape }}"
+              >
+              <label class="field__label" for="ContactForm-subject">
+                {{- section.settings.subject_label | default: 'Subject' | escape -}}
+              </label>
+            </div>
+          {%- endif -%}
+          <div class="field">
+            <textarea
+              rows="{{ message_rows }}"
+              id="ContactForm-body"
+              class="text-area field__input"
+              name="contact[{{ 'templates.contact.form.comment' | t }}]"
+              placeholder="{{ message_placeholder | escape }}"
+            >
           {{- form.body -}}
         </textarea>
-        <label class="form__label field__label" for="ContactForm-body">
-          {{- 'templates.contact.form.comment' | t -}}
-        </label>
+            <label class="form__label field__label" for="ContactForm-body">
+              {{- message_label | escape -}}
+            </label>
+          </div>
+          <div class="contact__button">
+            <button type="submit" class="button">
+              {{ button_label | escape }}
+            </button>
+          </div>
+        {%- endform -%}
       </div>
-      <div class="contact__button">
-        <button type="submit" class="button">
-          {{ 'templates.contact.form.send' | t }}
-        </button>
-      </div>
-    {%- endform -%}
+    </div>
   </div>
 </div>
 
@@ -183,6 +297,139 @@
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Split layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "split",
+          "label": "Split with contact details"
+        }
+      ],
+      "default": "split",
+      "info": "The settings between here and section padding apply to the split layout only."
+    },
+    {
+      "type": "color",
+      "id": "panel_color",
+      "label": "Panel background",
+      "default": "#E6E4FF"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Have a question about your order or our products? Send us a message and our team will be happy to help.</p>"
+    },
+    {
+      "type": "text",
+      "id": "contact_email_label",
+      "label": "Email heading",
+      "default": "Write us an email"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Email address",
+      "default": "contact@gummie.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone_label",
+      "label": "Phone heading",
+      "default": "Give us a call"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Phone number",
+      "default": "(123) 456 7890"
+    },
+    {
+      "type": "header",
+      "content": "Form labels and placeholders"
+    },
+    {
+      "type": "text",
+      "id": "name_label",
+      "label": "Name label",
+      "default": "Full name"
+    },
+    {
+      "type": "text",
+      "id": "name_placeholder",
+      "label": "Name placeholder",
+      "default": "John Carter"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "Email address"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "example@youremail.com"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Phone label",
+      "default": "Phone number"
+    },
+    {
+      "type": "text",
+      "id": "phone_placeholder",
+      "label": "Phone placeholder",
+      "default": "(123) 456 - 7890"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subject",
+      "label": "Show subject field",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "subject_label",
+      "label": "Subject label",
+      "default": "Subject"
+    },
+    {
+      "type": "text",
+      "id": "subject_placeholder",
+      "label": "Subject placeholder",
+      "default": "ex. Order"
+    },
+    {
+      "type": "text",
+      "id": "message_label",
+      "label": "Message label",
+      "default": "Message"
+    },
+    {
+      "type": "text",
+      "id": "message_placeholder",
+      "label": "Message placeholder",
+      "default": "Write your message here..."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Send message"
     },
     {
       "type": "header",

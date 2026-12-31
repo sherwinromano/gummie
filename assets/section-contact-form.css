@@ -37,3 +37,207 @@
     grid-column-gap: 2rem;
   }
 }
+
+/* Split layout */
+.contact--split .contact__panel {
+  width: calc(100% - 2rem);
+  max-width: 142rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 1.5rem;
+  border-radius: 2.4rem;
+  background: var(--contact-panel-color);
+}
+
+.contact--split .contact__info {
+  min-width: 0;
+  padding: 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+.contact--split .title {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.contact--split .contact__description {
+  max-width: 50rem;
+  margin-top: 2rem;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.contact--split .contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin: 2.5rem 0 0;
+}
+
+.contact--split .contact__detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: 1.8rem;
+  line-height: 1.5;
+}
+
+.contact--split .contact__icon {
+  flex-shrink: 0;
+  margin-top: 0.3rem;
+}
+
+.contact--split .contact__detail-label {
+  display: block;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.contact--split .contact__detail-link {
+  color: rgb(var(--color-foreground));
+  font-weight: var(--font-heading-weight);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact--split .contact__detail-link:hover {
+  text-decoration: underline;
+}
+
+.contact--split .contact__card {
+  min-width: 0;
+  margin-top: 3rem;
+  padding: 2.4rem 2rem;
+  border-radius: 2rem;
+  background: rgb(var(--color-background));
+}
+
+.contact--split form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.4rem;
+}
+
+.contact--split form > * {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.contact--split .contact__fields {
+  display: contents;
+}
+
+.contact--split .field {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  margin: 0;
+}
+
+.contact--split .field::before,
+.contact--split .field::after {
+  content: none;
+}
+
+.contact--split .field .field__label {
+  position: static;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  order: -1;
+  margin-bottom: 0.8rem;
+  font-size: 1.6rem;
+  color: rgb(var(--color-foreground));
+  pointer-events: auto;
+}
+
+.contact--split .field .field__input {
+  flex: 0 0 auto;
+  height: 6.4rem;
+  padding: 1.5rem 2.4rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.12);
+  border-radius: 4rem;
+  font-size: 1.6rem;
+}
+
+.contact--split .field .text-area {
+  height: auto;
+  min-height: 10.2rem;
+  padding-top: 2.2rem;
+  border-radius: 1.6rem;
+  resize: vertical;
+}
+
+.contact--split .field .field__input::placeholder {
+  opacity: 1;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.contact--split .field .field__input:focus-visible {
+  outline: 0.1rem solid rgb(var(--color-foreground));
+  outline-offset: 0.1rem;
+}
+
+.contact--split .field .field__input[aria-invalid="true"] {
+  border-color: rgb(var(--color-foreground));
+}
+
+.contact--split .contact__button .button {
+  border-radius: 10rem;
+  --border-radius: 10rem;
+  --border-radius-outset: 10rem;
+}
+
+.contact--split .contact__button .button::before,
+.contact--split .contact__button .button::after {
+  border-radius: 10rem;
+}
+
+@media screen and (min-width: 750px) {
+  .contact--split .contact__panel {
+    width: calc(100% - 4rem);
+    padding: 6rem 4rem;
+    border-radius: 4rem;
+  }
+
+  .contact--split .contact__info {
+    padding: 0;
+  }
+
+  .contact--split .contact__card {
+    padding: 4rem;
+    border-radius: 3.2rem;
+  }
+
+  .contact--split form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact--split form > .contact__field--half {
+    grid-column: auto;
+  }
+
+  .contact--split .field .field__label,
+  .contact--split .field .field__input,
+  .contact--split .contact__description {
+    font-size: 1.8rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .contact--split .contact__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: start;
+    gap: 6rem;
+    padding: 8rem 8.5rem;
+  }
+
+  .contact--split .contact__info {
+    padding-top: 3rem;
+  }
+
+  .contact--split .contact__card {
+    margin-top: 0;
+    padding: 6rem;
+  }
+}
