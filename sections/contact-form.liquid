@@ -48,7 +48,7 @@
 -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="contact {% if is_split %}contact--split{% else %}page-width page-width--narrow{% endif %} section-{{ section.id }}-padding">
+  <div class="contact {% if is_split %}contact--split scroll-trigger animate--slide-in{% else %}page-width page-width--narrow{% endif %} section-{{ section.id }}-padding">
     <div
       class="contact__panel"
       {% if is_split %}
