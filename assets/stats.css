@@ -1,0 +1,115 @@
+.custom-stats-section {
+  padding-top: calc(var(--padding-top) * 0.75);
+  padding-bottom: calc(var(--padding-bottom) * 0.75);
+}
+
+.custom-stats__list {
+  display: grid;
+  grid-template-columns: repeat(var(--columns-mobile), minmax(0, 1fr));
+  gap: 3.2rem 1.6rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.custom-stats__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 0;
+  text-align: center;
+}
+
+.custom-stats__item--scheme {
+  padding: 1.6rem 1.2rem;
+  border-radius: var(--media-radius);
+}
+
+.custom-stats__value {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-family: var(--font-heading-family);
+  font-weight: 500;
+  font-size: clamp(4rem, 12vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: normal;
+  color: rgb(var(--color-foreground));
+}
+
+.custom-stats__suffix {
+  margin-left: 0.08em;
+  font-size: 0.72em;
+  color: var(--suffix-color, rgb(var(--color-foreground)));
+}
+
+.custom-stats__label {
+  margin: 0;
+  max-width: 16rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+.custom-stats--custom-colors
+  .custom-stats__item:not(.custom-stats__item--scheme)
+  .custom-stats__value {
+  color: var(--number-color);
+}
+
+.custom-stats--custom-colors
+  .custom-stats__item:not(.custom-stats__item--scheme)
+  .custom-stats__label {
+  color: var(--label-color);
+}
+
+@media screen and (min-width: 750px) {
+  .custom-stats-section {
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+  }
+
+  .custom-stats__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4.8rem 3.2rem;
+    max-width: 68rem;
+  }
+
+  .custom-stats__item {
+    flex-direction: row;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .custom-stats__value {
+    font-size: 6.4rem;
+  }
+
+  .custom-stats__label {
+    font-size: 1.6rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .custom-stats__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3.2rem 1.2rem;
+    max-width: 122rem;
+  }
+
+  .custom-stats__value {
+    font-size: min(var(--number-size), 6.2vw);
+  }
+
+  .custom-stats__label {
+    font-size: clamp(1.4rem, 1.25vw, 1.8rem);
+  }
+}

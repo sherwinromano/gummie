@@ -1,0 +1,137 @@
+{{ 'stats.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-custom-stats {
+    --padding-top: {{ section.settings.padding_top }}px;
+    --padding-bottom: {{ section.settings.padding_bottom }}px;
+    --columns-mobile: {{ section.settings.columns_mobile }};
+    --number-size: {{ section.settings.number_size | divided_by: 10.0 }}rem;
+    --number-color: {{ section.settings.number_color }};
+    --label-color: {{ section.settings.label_color }};
+    --suffix-color: {{ section.settings.suffix_color }};
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div
+    class="custom-stats-section section-{{ section.id }}-custom-stats{% if section.settings.use_custom_colors %} custom-stats--custom-colors{% endif %} scroll-trigger animate--slide-in"
+    {% if section.settings.accessible_label != blank %}
+      role="region" aria-label="{{ section.settings.accessible_label | escape }}"
+    {% endif %}
+  >
+    <div class="page-width">
+      <ul class="custom-stats__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.number != blank or block.settings.label != blank -%}
+            <li
+              class="custom-stats__item{% if block.settings.use_block_scheme %} custom-stats__item--scheme color-{{ block.settings.color_scheme }} gradient{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.number != blank -%}
+                <p class="custom-stats__value">
+                  <span>{{ block.settings.number | escape }}</span>
+                  {%- if block.settings.suffix != blank -%}
+                    <span class="custom-stats__suffix">{{ block.settings.suffix | escape }}</span>
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+              {%- if block.settings.label != blank -%}
+                <p class="custom-stats__label">{{ block.settings.label | escape | newline_to_br }}</p>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Stats",
+  "tag": "section",
+  "class": "section",
+  "limit": 1,
+  "max_blocks": 6,
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "accessible_label", "label": "Screen reader label", "default": "Our numbers" },
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "range",
+      "id": "number_size",
+      "label": "Desktop number size",
+      "min": 48,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "checkbox", "id": "use_custom_colors", "label": "Use custom text colors", "default": true },
+    { "type": "color", "id": "number_color", "label": "Number color", "default": "#140C40" },
+    { "type": "color", "id": "label_color", "label": "Label color", "default": "#3D3766" },
+    { "type": "color", "id": "suffix_color", "label": "Symbol color", "default": "#8086FF" },
+    { "type": "header", "content": "Spacing" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    { "type": "header", "content": "Mobile" },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "header", "content": "Content" },
+        { "type": "text", "id": "number", "label": "Number", "default": "100" },
+        { "type": "text", "id": "suffix", "label": "Symbol", "default": "%" },
+        { "type": "textarea", "id": "label", "label": "Label", "default": "Describe\nthis number" },
+        { "type": "header", "content": "Colors" },
+        { "type": "checkbox", "id": "use_block_scheme", "label": "Use a separate color scheme", "default": false },
+        { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stats",
+      "category": "Gummie",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "98", "suffix": "%", "label": "Customer\nsatisfaction" } },
+        { "type": "stat", "settings": { "number": "30", "suffix": "+", "label": "Countries\navailable" } },
+        { "type": "stat", "settings": { "number": "24", "suffix": "+", "label": "Years of\nexperience" } },
+        { "type": "stat", "settings": { "number": "100", "suffix": "%", "label": "Natural\ningredients" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
