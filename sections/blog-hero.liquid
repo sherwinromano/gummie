@@ -1,0 +1,151 @@
+{{ 'blog-hero.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+  }
+
+  #CustomBlogHero-{{ section.id }} {
+    --blog-hero-radius: {{ section.settings.image_radius }}px;
+    --blog-hero-card-radius: {{ section.settings.card_radius }}px;
+    --blog-hero-pill-bg: {{ section.settings.pill_background }};
+    --blog-hero-pill-text: {{ section.settings.pill_text }};
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign blog = section.settings.blog
+  if blog == blank
+    assign blog = blogs.news
+  endif
+  assign has_posts = false
+  if blog != blank and blog.articles_count > 0
+    assign has_posts = true
+  endif
+-%}
+
+<div id="CustomBlogHero-{{ section.id }}" class="custom-blog-hero color-{{ section.settings.color_scheme }} gradient ">
+  <div class="custom-blog-hero__inner page-width section-{{ section.id }}-padding scroll-trigger animate--fade-in">
+    {%- if section.settings.heading != blank or section.settings.description != blank -%}
+      <div class="custom-blog-hero__header">
+        {%- if section.settings.heading != blank -%}
+          <h1 class="custom-blog-hero__heading">
+            {{- section.settings.heading | escape -}}
+          </h1>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <div class="custom-blog-hero__description rte">{{ section.settings.description }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if has_posts -%}
+      {%- for article in blog.articles limit: 1 -%}
+        {%- render 'blog-hero-card',
+          article: article,
+          blog_title: blog.title,
+          featured: true,
+          card_scheme: section.settings.card_color_scheme
+        -%}
+      {%- endfor -%}
+      {%- if blog.articles_count > 1 -%}
+        <ul class="custom-blog-hero__list" role="list">
+          {%- for article in blog.articles limit: 3 offset: 1 -%}
+            {%- render 'blog-hero-card',
+              article: article,
+              blog_title: blog.title,
+              featured: false,
+              card_scheme: section.settings.card_color_scheme
+            -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- elsif request.design_mode -%}
+      <p class="custom-blog-hero__empty">
+        Publish an article in the News blog, or select another blog in the section settings.
+      </p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog hero",
+  "tag": "section",
+  "class": "section",
+  "limit": 1,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our blog." },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Practical sleep tips, ingredient guides and bedtime routines to help you fall asleep easier and wake up refreshed.</p>"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog",
+      "info": "Shows the 4 newest articles. Uses the News blog when left empty."
+    },
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Section color scheme", "default": "scheme-1" },
+    { "type": "color_scheme", "id": "card_color_scheme", "label": "Post color scheme", "default": "scheme-1" },
+    { "type": "color", "id": "pill_background", "label": "Category pill background", "default": "#E7E4FF" },
+    { "type": "color", "id": "pill_text", "label": "Category pill text", "default": "#100A3E" },
+    { "type": "header", "content": "Spacing" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "presets": [{ "name": "Blog hero", "category": "Gummie" }]
+}
+{% endschema %}

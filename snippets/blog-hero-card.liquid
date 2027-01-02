@@ -1,0 +1,54 @@
+{%- doc -%}
+  One post in the Blog hero section.
+
+  @param {boolean} featured - Renders the large image card
+  @param {article} article - Article to show
+  @param {string} card_scheme - Post color scheme
+  @param {string} blog_title - Pill text when the article has no tags
+{%- enddoc -%}
+
+{%- liquid
+  assign category = article.tags.first | default: blog_title
+  assign date = article.published_at | time_tag: '%b %-d, %Y'
+  assign image = article.image
+-%}
+
+{%- if featured -%}
+  <article class="custom-blog-hero__featured">
+    <div class="custom-blog-hero__media">
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 2448
+          | image_tag:
+            alt: '',
+            class: 'custom-blog-hero__image',
+            widths: '375, 550, 750, 990, 1224, 1600, 2048, 2448',
+            sizes: '(min-width: 1320px) 1224px, calc(100vw - 30px)',
+            loading: 'eager',
+            fetchpriority: 'high'
+        }}
+      {%- else -%}
+        {{ 'hero-apparel-1' | placeholder_svg_tag: 'custom-blog-hero__image placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="custom-blog-hero__card color-{{ card_scheme }} gradient">
+{%- else -%}
+  <li class="custom-blog-hero__item color-{{ card_scheme }} gradient">
+{%- endif -%}
+
+<h3 class="custom-blog-hero__title">
+  <a class="custom-blog-hero__link" href="{{ article.url }}">{{ article.title | escape }}</a>
+</h3>
+
+<div class="custom-blog-hero__meta">
+  <span class="custom-blog-hero__pill">{{ category | escape }}</span>
+  <span class="custom-blog-hero__date">{{ date }}</span>
+</div>
+
+{%- if featured -%}
+  </div>
+  </article>
+{%- else -%}
+  </li>
+{%- endif -%}

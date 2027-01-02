@@ -1,0 +1,71 @@
+{% doc %}
+  Renders a Gummie blog card.
+
+  @param {article} article - The article to display.
+  @param {string[]} filter_tags - Tag names that can appear as the card pill.
+  @param {boolean} [show_image] - Whether to show the image.
+  @param {boolean} [show_date] - Whether to show the date.
+  @param {boolean} [show_author] - Whether to show the author.
+  @param {boolean} [show_excerpt] - Whether to show the excerpt.
+  @param {boolean} [lazy_load] - Whether to lazy-load the image.
+
+  @example
+  {% render 'gummie-blog-card', article: article, filter_tags: filter_tags, show_image: true %}
+{% enddoc %}
+
+{%- liquid
+  assign pill = ''
+  for filter_tag in filter_tags
+    assign label = filter_tag | strip
+    assign label_handle = label | handle
+    for article_tag in article.tags
+      assign article_handle = article_tag | handle
+      if pill == blank and article_handle == label_handle
+        assign pill = label
+      endif
+    endfor
+  endfor
+
+  assign loading = 'lazy'
+  if lazy_load == false
+    assign loading = 'eager'
+  endif
+-%}
+
+<article class="gummie-card">
+  {%- if show_image and article.image -%}
+    <div class="gummie-card__media">
+      {{
+        article.image
+        | image_url: width: 1500
+        | image_tag:
+          loading: loading,
+          widths: '360,533,720,1000,1200,1500',
+          sizes: '(min-width: 990px) 600px, (min-width: 750px) calc(50vw - 70px), calc(100vw - 30px)',
+          class: 'motion-reduce'
+      }}
+    </div>
+  {%- endif -%}
+
+  <h2 class="gummie-card__title">
+    <a class="gummie-card__link" href="{{ article.url }}">{{ article.title | escape }}</a>
+  </h2>
+
+  <div class="gummie-card__meta">
+    {%- if pill != blank -%}
+      <span class="gummie-card__tag">{{ pill | escape }}</span>
+    {%- endif -%}
+    {%- if show_date -%}
+      {{ article.published_at | time_tag: '%b %-d, %Y' }}
+    {%- endif -%}
+    {%- if show_author -%}
+      <span>{{ article.author | escape }}</span>
+    {%- endif -%}
+  </div>
+
+  {%- if show_excerpt -%}
+    <p class="gummie-card__excerpt">
+      {{- article.excerpt_or_content | strip_html | truncatewords: 30 -}}
+    </p>
+  {%- endif -%}
+</article>
