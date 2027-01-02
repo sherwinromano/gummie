@@ -1,0 +1,227 @@
+{{ 'blog-newsletter.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .custom-blog-newsletter-{{ section.id }} {
+    --newsletter-accent: {{ section.settings.accent_color }};
+    --newsletter-radius: {{ section.settings.card_radius }}px;
+    --newsletter-height: {{ section.settings.desktop_height | divided_by: 10.0 }}rem;
+    --newsletter-image-width: {{ section.settings.image_width }}%;
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .custom-blog-newsletter-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign form_id = 'BlogNewsletter-' | append: section.id
+  assign input_id = 'BlogNewsletterEmail-' | append: section.id
+-%}
+
+<div class="custom-blog-newsletter custom-blog-newsletter-{{ section.id }}">
+  <div class="custom-blog-newsletter__container{% if section.settings.layout_width == 'page' %} page-width{% endif %} scroll-trigger animate--fade-in">
+    <div class="custom-blog-newsletter__card color-{{ section.settings.color_scheme }} gradient">
+      {%- if section.settings.show_shapes -%}
+        <svg
+          class="custom-blog-newsletter__shapes"
+          viewBox="0 0 1400 590"
+          preserveAspectRatio="xMaxYMid slice"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path class="custom-blog-newsletter__shape" d="M565 0H817C855 40 895 80 945 120L885 335L765 230C695 160 630 75 565 0Z"/>
+          <path class="custom-blog-newsletter__shade" d="M565 0H655C710 75 790 150 905 262L885 335L765 230C695 160 630 75 565 0Z"/>
+          <path class="custom-blog-newsletter__shape" d="M1400 48C1330 88 1270 132 1205 190L1180 500C1250 530 1325 552 1400 568Z"/>
+          <path class="custom-blog-newsletter__shade" d="M1228 172L1205 190L1180 500C1205 511 1230 520 1258 529Z"/>
+        </svg>
+      {%- endif -%}
+
+      <div class="custom-blog-newsletter__content">
+        <div class="custom-blog-newsletter__inner">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="custom-blog-newsletter__heading">
+              {{- section.settings.heading | escape | newline_to_br -}}
+            </h2>
+          {%- endif -%}
+
+          {%- if section.settings.description != blank -%}
+            <div class="custom-blog-newsletter__description rte">{{ section.settings.description }}</div>
+          {%- endif -%}
+
+          {%- form 'customer', id: form_id, class: 'custom-blog-newsletter__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+
+            <div class="custom-blog-newsletter__field">
+              <label class="visually-hidden" for="{{ input_id }}">{{ 'newsletter.label' | t }}</label>
+              <input
+                class="custom-blog-newsletter__input"
+                id="{{ input_id }}"
+                type="email"
+                name="contact[email]"
+                value="{{ form.email | escape }}"
+                placeholder="{{ section.settings.placeholder | default: 'Enter your email' | escape }}"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                required
+                {% if form.errors %}
+                  autofocus
+                  aria-invalid="true"
+                  aria-describedby="{{ input_id }}-error"
+                {% endif %}
+              >
+              <button type="submit" class="custom-blog-newsletter__button" name="commit">
+                {{- section.settings.button_label | default: 'Subscribe' | escape -}}
+              </button>
+            </div>
+
+            {%- if form.errors -%}
+              <p class="custom-blog-newsletter__message" id="{{ input_id }}-error" role="alert">
+                {{ form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email }}
+              </p>
+            {%- endif -%}
+
+            {%- if form.posted_successfully? -%}
+              <p class="custom-blog-newsletter__message" role="status" tabindex="-1" autofocus>
+                {{ 'newsletter.success' | t }}
+              </p>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      </div>
+
+      <div class="custom-blog-newsletter__media">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1400
+            | image_tag:
+              loading: 'lazy',
+              class: 'custom-blog-newsletter__image',
+              widths: '375, 550, 750, 900, 1100, 1400',
+              sizes: '(min-width: 990px) 45vw, (min-width: 750px) 560px, 100vw',
+              alt: section.settings.image.alt
+          }}
+        {%- else -%}
+          <img
+            class="custom-blog-newsletter__image"
+            src="{{ 'blog-newsletter-image.png' | asset_url }}"
+            alt=""
+            width="633"
+            height="551"
+            loading="lazy"
+          >
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog newsletter",
+  "tag": "section",
+  "class": "section",
+  "limit": 1,
+  "settings": [
+    { "type": "header", "content": "Content" },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Subscribe to\nour newsletter",
+      "info": "A line break is kept on the storefront."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Get practical sleep tips, product news and new articles from Gummie sent to your inbox. No clutter, and you can unsubscribe anytime.</p>"
+    },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Enter your email" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe" },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Uses blog-newsletter-image.png from the theme assets when empty. A transparent PNG works best."
+    },
+
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select",
+      "id": "layout_width",
+      "label": "Card width",
+      "options": [
+        { "value": "wide", "label": "Wide (1400px)" },
+        { "value": "page", "label": "Theme page width" }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "label": "Desktop minimum height",
+      "min": 440,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Desktop image width",
+      "min": 35,
+      "max": 52,
+      "step": 1,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "checkbox", "id": "show_shapes", "label": "Show background shapes", "default": true },
+    { "type": "color", "id": "accent_color", "label": "Background shape color", "default": "#5943ff" },
+
+    { "type": "header", "content": "Spacing" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "presets": [{ "name": "Blog newsletter", "category": "Gummie" }]
+}
+{% endschema %}

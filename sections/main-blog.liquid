@@ -1,6 +1,5 @@
-{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+{{ 'gummie-blog.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'gummie-blog.js' | asset_url }}" defer="defer"></script>
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -17,37 +16,124 @@
 {%- endstyle -%}
 
 {%- paginate blog.articles by 6 -%}
-  <div class="main-blog page-width section-{{ section.id }}-padding">
-    <h1 class="title--primary{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-      {{ blog.title | escape }}
-    </h1>
+  {%- liquid
+    assign filter_tags = section.settings.filter_tags | split: ','
+    assign tag_handles = '|'
+    for blog_tag in blog.all_tags
+      assign tag_handle = blog_tag | handle
+      assign tag_handles = tag_handles | append: tag_handle | append: '|'
+    endfor
+    assign current_handle = current_tags.first | handle
+    assign heading = section.settings.heading | default: blog.title
+  -%}
 
-    <div class="blog-articles {% if section.settings.layout == 'collage' %}blog-articles--collage{% endif %}">
-      {%- for article in blog.articles -%}
-        <div
-          class="blog-articles__article article{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-          {% if settings.animations_reveal_on_scroll %}
-            data-cascade
-            style="--animation-order: {{ forloop.index }};"
-          {% endif %}
-        >
-          {%- render 'article-card',
-            article: article,
-            media_height: section.settings.image_height,
-            media_aspect_ratio: article.image.aspect_ratio,
-            show_image: section.settings.show_image,
-            show_date: section.settings.show_date,
-            show_author: section.settings.show_author,
-            show_excerpt: true
+  <gummie-blog-filter
+    class="main-blog gummie-blog page-width section-{{ section.id }}-padding"
+    data-section-id="{{ section.id }}"
+  >
+    <div class="gummie-blog__header">
+      <h1 class="gummie-blog__title{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+        {{ heading | escape }}
+      </h1>
+
+      {%- capture filter_items -%}
+        {%- for filter_tag in filter_tags -%}
+          {%- liquid
+            assign label = filter_tag | strip
+            assign label_handle = label | handle
+            assign needle = '|' | append: label_handle | append: '|'
           -%}
-        </div>
-      {%- endfor -%}
+          {%- if label != blank and tag_handles contains needle -%}
+            <li>
+              <a class="gummie-blog__filter" href="{{ blog.url }}/tagged/{{ label_handle }}"{% if current_handle == label_handle %} aria-current="page"{% endif %}>
+                {{- label | escape -}}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+
+      {%- if filter_items != blank -%}
+        <nav aria-label="Filter posts">
+          <ul class="gummie-blog__filters list-unstyled" role="list">
+            <li>
+              <a
+                class="gummie-blog__filter"
+                href="{{ blog.url }}"
+                {% if current_handle == blank %}
+                  aria-current="page"
+                {% endif %}
+                >All</a
+              >
+            </li>
+            {{ filter_items }}
+          </ul>
+        </nav>
+      {%- endif -%}
     </div>
 
-    {%- if paginate.pages > 1 -%}
-      {%- render 'pagination', paginate: paginate -%}
-    {%- endif -%}
-  </div>
+    <p class="visually-hidden" role="status" data-status></p>
+
+    <div class="gummie-blog__results">
+      {%- if paginate.items == 0 -%}
+        <p>No posts found.</p>
+      {%- else -%}
+        <div class="gummie-blog__grid">
+          {%- for article in blog.articles -%}
+            <div
+              class="gummie-blog__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+                style="--animation-order: {{ forloop.index }};"
+              {% endif %}
+            >
+              {%- liquid
+                assign lazy = true
+                if forloop.index <= 2
+                  assign lazy = false
+                endif
+                render 'gummie-blog-card', article: article, filter_tags: filter_tags, lazy_load: lazy, show_image: section.settings.show_image, show_date: section.settings.show_date, show_author: section.settings.show_author, show_excerpt: section.settings.show_excerpt
+              -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="gummie-blog__pagination" aria-label="{{ 'general.pagination.label' | t }}">
+          {%- if paginate.previous -%}
+            <a
+              class="gummie-blog__arrow gummie-blog__arrow--prev"
+              href="{{ paginate.previous.url }}"
+              aria-label="{{ 'general.pagination.previous' | t }}"
+            >
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </a>
+          {%- else -%}
+            <span class="gummie-blog__arrow gummie-blog__arrow--prev is-disabled" aria-hidden="true">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          {%- endif -%}
+
+          <span class="gummie-blog__count">{{ paginate.current_page }}/{{ paginate.pages }}</span>
+
+          {%- if paginate.next -%}
+            <a
+              class="gummie-blog__arrow gummie-blog__arrow--next"
+              href="{{ paginate.next.url }}"
+              aria-label="{{ 'general.pagination.next' | t }}"
+            >
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </a>
+          {%- else -%}
+            <span class="gummie-blog__arrow gummie-blog__arrow--next is-disabled" aria-hidden="true">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    </div>
+  </gummie-blog-filter>
 {%- endpaginate -%}
 
 {% schema %}
@@ -56,6 +142,25 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Leave blank to use the blog title."
+    },
+    {
+      "type": "text",
+      "id": "filter_tags",
+      "label": "Filter tags",
+      "default": "Articles, News, Resources",
+      "info": "Comma-separated article tags. A tag appears only if a post uses it."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": false
+    },
     {
       "type": "select",
       "id": "layout",
@@ -70,7 +175,8 @@
         }
       ],
       "default": "collage",
-      "label": "t:sections.main-blog.settings.layout.label"
+      "label": "t:sections.main-blog.settings.layout.label",
+      "info": "Not used by the current design."
     },
     {
       "type": "checkbox",
@@ -100,7 +206,8 @@
         }
       ],
       "default": "medium",
-      "label": "t:sections.main-blog.settings.image_height.label"
+      "label": "t:sections.main-blog.settings.image_height.label",
+      "info": "Not used by the current design."
     },
     {
       "type": "checkbox",
@@ -126,7 +233,7 @@
       "step": 4,
       "unit": "px",
       "label": "t:sections.all.padding.padding_top",
-      "default": 36
+      "default": 80
     },
     {
       "type": "range",
@@ -136,7 +243,7 @@
       "step": 4,
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
-      "default": 36
+      "default": 80
     }
   ]
 }
