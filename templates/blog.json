@@ -1,19 +1,69 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "blog_hero_dM4y3H": {
+      "type": "blog-hero",
+      "name": "Blog hero",
+      "settings": {
+        "heading": "Our blog.",
+        "description": "<p>Practical sleep tips, ingredient guides and bedtime routines to help you fall asleep easier and wake up refreshed.</p>",
+        "blog": "news",
+        "image_radius": 40,
+        "card_radius": 24,
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-1",
+        "pill_background": "#E7E4FF",
+        "pill_text": "#100A3E",
+        "padding_top": 40,
+        "padding_bottom": 80
+      }
+    },
+    "blog_newsletter_BKVbKi": {
+      "type": "blog-newsletter",
+      "name": "Blog newsletter",
+      "settings": {
+        "heading": "Subscribe to\nour newsletter",
+        "description": "<p>Get practical sleep tips, product news and new articles from Gummie sent to your inbox. No clutter, and you can unsubscribe anytime.</p>",
+        "placeholder": "Enter your email",
+        "button_label": "Subscribe",
+        "layout_width": "page",
+        "desktop_height": 700,
+        "image_width": 40,
+        "card_radius": 40,
+        "color_scheme": "scheme-2",
+        "show_shapes": true,
+        "accent_color": "#5943ff",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
     "main": {
       "type": "main-blog",
       "settings": {
+        "heading": "",
+        "filter_tags": "Articles, News, Resources",
+        "show_excerpt": false,
         "layout": "collage",
         "show_image": true,
         "image_height": "medium",
         "show_date": true,
         "show_author": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     }
   },
   "order": [
+    "blog_hero_dM4y3H",
+    "blog_newsletter_BKVbKi",
     "main"
   ]
 }
